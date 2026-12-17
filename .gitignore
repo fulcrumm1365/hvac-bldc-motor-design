@@ -1,0 +1,32 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# LaTeX intermediate build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Archives & local backups
+*.zip
+* - Copy.*
+~$*.xlsx
+
+# Motor-CAD temporary run folders
+MessageDisplay.txt
+*.bak
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

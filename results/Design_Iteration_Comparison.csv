@@ -1,0 +1,50 @@
+Parameter,Unit,Target / Limit,Iteration 1 (Initial),Iteration 2 (Volt & Mass Opt.),Iteration 3 (Final Low-Ripple)
+Stator Outer Diameter (OSD),mm,-,112.0,110.0,110.0
+Stator Bore Diameter (D),mm,-,64.5,64.5,64.5
+Active Stack Length (Lstk),mm,-,40.4,40.4,40.4
+Slot Depth / Tooth Width,mm,-,17.5 / 8.9,17.5 / 8.9,17.5 / 8.9
+Slot Corner Radius,mm,-,0.0,0.0,0.5
+Airgap Length (g),mm,-,0.6,0.6,0.6
+Magnet Thickness (dm),mm,-,2.7,2.7,2.8
+Magnet Arc,EDeg,-,153.0,153.0,153.0
+Shaft Outer / Hole Diameter,mm,-,47.0 / 0.0 (Solid),47.0 / 35.0 (Hollow),46.5 / 34.5 (Hollow)
+Housing Outer Diameter,mm,-,140.0,122.0,122.0
+Rotor Skew,MDeg,-,None (0),None (0),3-Step (6.0 total)
+Turns per Coil (Ntc),turns,-,95,80,80
+Conductors per Slot (2-layer),-,-,190,160,160
+Wire Slot Fill (Wdg Area),-,<= 0.70,0.497,0.419,0.422
+Peak Phase Current,A,-,2.4,2.35,2.35
+Phase Advance Angle,EDeg,-,0.0,2.0,2.0
+RMS Current Density (J_rms),A/mm2,< 5.0 (TENV),4.272,4.183,4.183
+Output Shaft Power,W,500 +/- 5% (475-525),617.29,505.3,503.1
+Shaft Torque,Nm,2.653 +/- 5% (2.52-2.79),3.2748,2.6807,2.669
+Electromagnetic Power,W,-,638.05,526.64,524.29
+Input Power,W,-,665.93,549.01,546.64
+System Efficiency,%,>= 88.0%,92.7,92.04,92.03
+DC Supply Current (mean),A,<= 2.0 A,2.148,1.771,1.763
+Line-Line Terminal Voltage (rms),V,<= 219.2 V,234.9,194.2,193.3
+Back-EMF Line-Line (rms),V,-,217.9,183.4,182.6
+Back-EMF Line-Line THD,%,Minimize,0.825,0.895,0.253
+Speed Limit (Constant Torque),rpm,> 1800 rpm,1665.8,2029.9,2044.0
+Power Factor (Waveform),-,Maximize,0.963,0.9808,0.9811
+Torque Ripple (MsVw),%,Minimize,6.54,7.78,1.01
+Cogging Torque Ripple (VW),Nm,Minimize,0.20867,0.20924,0.00045
+Phase Resistance (at T_wdg),Ohm,-,3.155,2.646,2.645
+D-Axis / Q-Axis Inductance,mH,-,20.87 / 22.99,14.79 / 16.39,14.67 / 16.18
+Armature Copper Loss (on load),W,-,27.26,21.92,21.91
+Stator Iron Loss (on load),W,-,20.56,21.18,21.03
+Rotor Iron + Magnet Loss,W,-,0.815,0.61,0.594
+Total Electromagnetic Losses,W,Minimize,48.63,43.71,43.54
+Airgap Flux Density (mean),T,~0.7-0.8 T,0.7142,0.7126,0.7161
+Stator Tooth Flux Density (peak),T,<= 1.6 T,1.457,1.451,1.521
+Stator Back-Iron Flux Density (peak),T,<= 1.5 T,1.126,1.3,1.333
+Rotor Back-Iron Flux Density (peak),T,<= 1.5 T,1.412,1.392,1.365
+Active Mass (Core + Cu + Mag),kg,Minimize,2.344,2.13,2.141
+Total Motor Mass (incl. Housing & Shaft),kg,Minimize,4.852,3.455,3.471
+Total Rotor + Shaft Inertia,kg*m2,Minimize,0.000612,0.000446,0.000452
+Winding Maximum Temperature (SS),C,< 155 C (Class F),52.18,50.43,50.36
+Winding Average Temperature (SS),C,< 155 C,50.45,49.26,49.19
+Magnet Temperature (SS),C,< 180 C (N30UH),40.51,40.2,40.12
+Stator Back-Iron Temperature (SS),C,-,44.88,44.91,44.84
+Housing Active Temperature (SS),C,-,41.37,41.87,41.8
+Overall Specification Compliance,-,All constraints,"FAIL (Voltage, Power, I_DC)",PASS (High Ripple 7.8%),PASS (Selected Final)

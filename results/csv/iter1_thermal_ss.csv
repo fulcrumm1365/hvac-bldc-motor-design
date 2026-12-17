@@ -1,0 +1,562 @@
+Temperature
+"T [Housing - Overhang (F)]";40,199;°C
+"T [Endcap - Front]";40,045;°C
+"T [Bearing - Front]";39,829;°C
+"T [Shaft Ohang - Front]";39,619;°C
+"T [Shaft - Front]";39,618;°C
+"T [End Space (F)]";44,275;°C
+"T [Rotor (F)]";40,324;°C
+"T [Magnet (F)]";40,513;°C
+"T [EWdg (F) Maximum]";51,413;°C
+"T [EWdg (F) Average]";50,556;°C
+"T [EWdg (F) Minimum]";49,317;°C
+"T [Flange Mounted Plate]";39,427;°C
+"T [Ambient]";25;°C
+"T [Housing - Active]";41,367;°C
+"T [Stator Lam (Back Iron)]";44,882;°C
+"T [Stator Surface]";46,761;°C
+"T [Rotor Surface]";40,574;°C
+"T [Rotor Lamination]";40,309;°C
+"T [Shaft - Center]";39,618;°C
+"T [Magnet]";40,511;°C
+"T [Winding (A) Maximum]";52,176;°C
+"T [Winding (A) Average]";50,327;°C
+"T [Winding (A) Minimum]";46,56;°C
+"T [Winding Maximum]";52,176;°C
+"T [Winding Average]";50,45;°C
+"T [Winding Minimum]";46,56;°C
+"T [End Winding Average]";50,561;°C
+"T [Model Maximum]";52,176;°C
+"T [Model Minimum]";39,427;°C
+"T [Housing - Overhang (R)]";41,28;°C
+"T [Endcap - Rear]";41,27;°C
+"T [Bearing - Rear]";40,43;°C
+"T [Shaft Ohang - Rear]";39,62;°C
+"T [Shaft - Rear]";39,62;°C
+"T [End Space (R)]";44,88;°C
+"T [Rotor (R)]";40,33;°C
+"T [Magnet (R)]";40,51;°C
+"T [EWdg (R) Maximum]";51,4;°C
+"T [EWdg (R) Average]";50,57;°C
+"T [EWdg (R) Minimum]";49,36;°C
+
+Losses
+"Loss [Armature Copper]";27,26;Watts;
+"Loss [Armature Copper] (Active)";12,86;Watts;
+"Loss [Armature Copper] (EWdg Front)";7,197;Watts;
+"Loss [Armature Copper] (EWdg Rear)";7,197;Watts;
+"Loss [Stator Back Iron]";6,735;Watts;
+"Loss [Stator Tooth]";13,83;Watts;
+"Loss [Magnet]";0,6125;Watts;
+"Loss [Rotor Back Iron]";0,2023;Watts;
+"Loss [Windage]";0;Watts;
+"Loss [Windage] (Ext Fan)";0;Watts;
+"Loss [Friction - F Bearing]";0;Watts;
+"Loss [Friction - R Bearing]";0;Watts;
+"Loss [Total]";48,6354;Watts;
+"Main Winding (Copper Loss Multiplier)";1;;
+"Stall Operation (Copper Loss Multiplier)";1;;
+"Fault Operation (Copper Loss Multiplier)";1;;
+"Loss[Stator Back Iron] Schematic Addition";0;Watts;
+"Dissipation - Housing - Active [Con]";2,351;Watts;
+"Dissipation - Housing - Active [Rad]";2,428;Watts;
+"Dissipation - Front Housing OH [Con]";0,2904;Watts;
+"Dissipation - Front Housing OH [Rad]";0,39;Watts;
+"Dissipation - Rear Housing OH [Con]";0,317;Watts;
+"Dissipation - Rear Housing OH [Rad]";0,4202;Watts;
+"Dissipation - Front Endcap [Con]";0,4042;Watts;
+"Dissipation - Front Endcap [Rad]";1,504E-008;Watts;
+"Dissipation - Rear Endcap [Con]";1,246;Watts;
+"Dissipation - Rear Endcap [Rad]";1,47;Watts;
+"Dissipation - Plate [Con]";14,12;Watts;
+"Dissipation - Plate [Rad]";21,36;Watts;
+"Total Dissipation to model ambient node";48,6354;Watts;
+
+Heat Transfer Coefficients
+"hnc [Housing - Active Fin Base]";1,758;W/m²/°C
+"hnc [Housing - Active Fin Sides]";1,758;W/m²/°C
+"hnc [Housing - Active Fin Tips]";4,129;W/m²/°C
+"hnc [Housing - Active Corner Cut]";4,253;W/m²/°C
+"hnc [Housing - Front]";4,193;W/m²/°C
+"hnc [Housing - Rear]";4,264;W/m²/°C
+"hnc [Endcap - Front Radial]";4,344;W/m²/°C
+"hnc [Endcap - Front Axial]";4,882;W/m²/°C
+"hnc [Endcap - Rear Radial]";4,428;W/m²/°C
+"hnc [Endcap - Rear Axial]";4,976;W/m²/°C
+"hnc [Flange Mounted Plate]";3,843;W/m²/°C
+"hr [Housing - Active Fin Base]";5,872;W/m²/°C
+"hr [Housing - Active Fin Sides]";0;W/m²/°C
+"hr [Housing - Active Fin Tips]";5,872;W/m²/°C
+"hr [Housing - Active Corner Cut]";5,872;W/m²/°C
+"hr [Housing - Front]";0;W/m²/°C
+"hr [Housing - Rear]";0;W/m²/°C
+"hr [Endcap - Front Radial]";5,833;W/m²/°C
+"hr [Endcap - Front Axial]";0;W/m²/°C
+"hr [Endcap - Rear Radial]";5,869;W/m²/°C
+"hr [Endcap - Rear Axial]";5,869;W/m²/°C
+"hr [Flange Mounted Plate]";5,815;W/m²/°C
+"Area [Housing - Active Fin Base]";1,139E004;mm²
+"Area [Housing - Active Fin Sides]";3,7E004;mm²
+"Area [Housing - Active Fin Tips]";2909;mm²
+"Area [Housing - Active Corner Cut]";1,097E004;mm²
+"Area [Housing - Front]";0;mm²
+"Area [Housing - Rear]";0;mm²
+"Area [Endcap - Front Radial]";4398;mm²
+"Area [Endcap - Front Axial]";5503;mm²
+"Area [Endcap - Rear Radial]";4398;mm²
+"Area [Endcap - Rear Axial]";1,539E004;mm²
+"Area [Flange Mounted Plate]";2,546E005;mm²
+"hnc [Housing - Active Fin Base]";1,758;W/m²/°C
+"hnc [Housing - Active Fin Sides]";1,758;W/m²/°C
+"hnc [Housing - Active Fin Tips]";4,129;W/m²/°C
+"hnc [Housing - Active Corner Cut]";4,253;W/m²/°C
+"hnc [Housing - Front]";4,193;W/m²/°C
+"hnc [Housing - Rear]";4,264;W/m²/°C
+"hnc [Endcap - Front Radial]";4,344;W/m²/°C
+"hnc [Endcap - Front Axial]";4,882;W/m²/°C
+"hnc [Endcap - Rear Radial]";4,428;W/m²/°C
+"hnc [Endcap - Rear Axial]";4,976;W/m²/°C
+"hnc [Flange Mounted Plate]";3,843;W/m²/°C
+"hfc [Housing - Active Fin Base] (S1)";0;W/m²/°C
+"hfc [Housing - Active Fin Sides] (S1)";0;W/m²/°C
+"hfc [Housing - Active Fin Tips] (S1)";0;W/m²/°C
+"hfc [Housing - Active Corner Cutout] (S1)";0;W/m²/°C
+"hfc [Housing - Front]";0;W/m²/°C
+"hfc [Housing - Rear]";0;W/m²/°C
+"hfc [Endcap - Front Radial]";0;W/m²/°C
+"hfc [Endcap - Front Axial]";0;W/m²/°C
+"hfc [Endcap - Rear Radial]";0;W/m²/°C
+"hfc [Endcap - Rear Axial]";0;W/m²/°C
+"hfc [Flange Mounted Plate]";0;W/m²/°C
+"hmix [Housing - Active Fin Base] (S1)";0;W/m²/°C
+"hmix [Housing - Active Fin Sides] (S1)";0;W/m²/°C
+"hmix [Housing - Active Fin Tips] (S1)";0;W/m²/°C
+"hmix [Housing - Active Corner Cutout] (S1)";0;W/m²/°C
+"hmix [Housing - Front]";0;W/m²/°C
+"hmix [Housing - Rear]";0;W/m²/°C
+"hmix [Endcap - Front Radial]";0;W/m²/°C
+"hmix [Endcap - Front Axial]";0;W/m²/°C
+"hmix [Endcap - Rear Radial]";0;W/m²/°C
+"hmix [Endcap - Rear Axial]";0;W/m²/°C
+"hmix [Flange Mounted Plate]";0;W/m²/°C
+
+Thermal Resistance
+"Rt [Tooth (Outer)]";0,03569;°C/W
+"Rt [Tooth (Middle)]";0,05438;°C/W
+"Rt [Tooth (Inner)]";0,02719;°C/W
+"Rt [Tooth (Total)]";0,1173;°C/W
+"Rt [Yoke Outer]";0,007771;°C/W
+"Rt [Yoke Inner (Slot)]";0,01221;°C/W
+"Rt [Yoke Inner (Tooth)]";0,01211;°C/W
+"Rt [Stator Lam - Housing]";0,0686;°C/W
+"Rt [Bore(Potting) F]";0;°C/W
+"Rt [Bore(Potting) R]";0;°C/W
+"Rt [Bore(Sleeve) F]";0;°C/W
+"Rt [Bore(Sleeve) R]";0;°C/W
+"Rt [EWdg Active Front]";0,06223;°C/W
+"Rt [EWdg Active Rear]";0,06223;°C/W
+"Rt [EWdg Ins Outer F]";0;°C/W
+"Rt [EWdg Ins End F]";0;°C/W
+"Rt [EWdg Ins Bore F]";0;°C/W
+"Rt [EWdg Ins Outer R]";0;°C/W
+"Rt [EWdg Ins End R]";0;°C/W
+"Rt [EWdg Ins Bore R]";0;°C/W
+"Rt [EWdg Enamel Outer Front]";0,001689;°C/W
+"Rt [EWdg Enamel End Front]";0,001432;°C/W
+"Rt [EWdg Enamel Bore Front]";0,002328;°C/W
+"Rt [EWdg Enamel Rear Front]";0,002513;°C/W
+"Rt [EWdg Enamel Outer Rear]";0,001689;°C/W
+"Rt [EWdg Enamel End Rear]";0,001432;°C/W
+"Rt [EWdg Enamel Bore Rear]";0,002328;°C/W
+"Rt [EWdg Enamel Front Rear]";0,002513;°C/W
+"Rt [Housing - Active - Radial]";0,005211;°C/W
+"Rt [Housing - Active - Housing OHang (F)]";0,02845;°C/W
+"Rt [Housing - Active - Housing OHang (R)]";0,02845;°C/W
+"Rt [Housing OHang/2 (F)]";0,004414;°C/W
+"Rt [Housing OHang/2 (R)]";0,004414;°C/W
+"Rt [Housing (Act) - Amb] - Con (S1)";6,963;°C
+"Rt [Housing - Active (Act) - Amb] - Radn";6,742;°C/W
+"Rt [Housing (Act) - Amb] (S1)";3,425;°C
+"Rt [Housing (F) - Amb] - Conv";52,33;°C/W
+"Rt [Housing (F) - Amb] - Radn";38,98;°C/W
+"Rt [Housing (F) - Amb]";22,34;°C/W
+"Rt [Housing (R) - Amb] - Conv";51,35;°C/W
+"Rt [Housing (R) - Amb] - Radn";38,74;°C/W
+"Rt [Housing (R) - Amb]";22,08;°C/W
+"Rt [Housing - Endcap (F)]";0;°C/W
+"Rt [Housing - Endcap (R)]";0;°C/W
+"Rt [Endcap (F) - Amb] - Conv";37,22;°C/W
+"Rt [Endcap (F) - Amb] - Radn";1E009;°C/W
+"Rt [Endcap (F) - Amb]";37,22;°C/W
+"Rt [Endcap (R) - Amb] - Conv";13,06;°C/W
+"Rt [Endcap (R) - Amb] - Radn";11,07;°C/W
+"Rt [Endcap (R) - Amb]";5,99;°C/W
+"Rt [Bearing (F)]";7,273;°C/W
+"Rt [Bearing (R)]";7,273;°C/W
+"Rt [Bearing - Endcap (F)]";0,1357;°C/W
+"Rt [Bearing - Endcap (R)]";0,1357;°C/W
+"Rt [Bearing - Shaft (F)]";0,1993;°C/W
+"Rt [Bearing - Shaft (R)]";0,1993;°C/W
+"Rt [Endcap (Axial Front)]";0,004414;°C/W
+"Rt [Endcap (Axial  Rear)]";0,004414;°C/W
+"Rt [Endcap (Radial Front)]";0,1617;°C/W
+"Rt [Endcap (Radial Rear)]";0,1617;°C/W
+"Rt [Termination (Rear)]";1E009;°C/W
+"Rt [Termination (Front)]";1E009;°C/W
+"Rt [Endcap - Flange Plate]";0,0174;°C/W
+"Rt [Flange Plate - Amb] - Conv";1,022;°C/W
+"Rt [Flange Plate - Amb] - Radn";0,6755;°C/W
+"Rt [Flange Plate - Amb]";0,4067;°C/W
+"Rt [Airgap]";2,689;°C/W
+"Rt [Magnet]";0,05434;°C/W
+"Rt [Magnet - Rotor Lam]";0,02524;°C/W
+"Rt [Inter Magnet Gap]";73,81;°C/W
+"Rt [Rotor Lam (Outer)]";0,01338;°C/W
+"Rt [Rotor Lam (Inner)]";0,01485;°C/W
+"Rt [Rotor Lam - Shaft]";0,02643;°C/W
+"Rt Shaft Active Radial";0,1515;°C/W
+"Rt [Shaft (Front)]";0;°C/W
+"Rt [Shaft (Active)]";0,4478;°C/W
+"Rt [Shaft (Rear)]";0;°C/W
+"Rt [Shaft - Amb (Front)]";1E009;°C/W
+"Rt [Shaft - Amb (Rear)]";1E009;°C/W
+"Rt [Housing - Ambient]";0,3365;°C/W
+"Rt [EWdg - Housing (F)]";1E009;°C/W
+"Rt [Potting - Housing (F)]";0;°C/W
+"Rt [Potting (Radial) (F)]";0;°C/W
+"Rt [EWdg - Endcap (F)]";1E009;°C/W
+"Rt [Potting - Endcap (F)]";0;°C/W
+"Rt [Potting (Axial) (F)]";0;°C/W
+"Rt [EWdg - Housing (R)]";1E009;°C/W
+"Rt [Potting - Housing (R)]";0;°C/W
+"Rt [Potting (Radial) (R)]";0;°C/W
+"Rt [EWdg - Endcap (R)]";1E009;°C/W
+"Rt [Potting - Endcap (R)]";0;°C/W
+"Rt [Potting (Axial) (R)]";0;°C/W
+"Rt [Liner - Lam (Slot Bottom)]";0;°C/W
+"Rt [Liner - Lam (Tooth Side)]";0;°C/W
+"Rt [Liner (Tooth Side)]";0,09474;°C/W
+"Rt [Liner (Slot Bottom)]";0,2851;°C/W
+"Rt [Ins (Tooth Side)]";0;°C/W
+"Rt [Ins (Slot Base)]";0;°C/W
+"Rt [Impreg - Wdg Outer (slot bottom)]";0;°C/W
+"Rt [Impreg - Wdg Outer (tooth side)]";0;°C/W
+"Rt [Ins - Wdg Outer (slot bottom)]";0;°C/W
+"Rt [Ins - Wdg Outer (tooth side)]";0;°C/W
+
+Thermal Capacitance
+"Cap [Magnet (F)]";4,51099;J/°C
+"Cap [Housing - Overhang (F)]";136,702;J/°C
+"Cap [Endcap - Front]";136,702;J/°C
+"Cap [Bearing - Front]";-6,22216;J/°C
+"Cap [End Space(F)]";-0,0287741;J/°C
+"Cap [EWdg (F)]";91,06;J/°C
+"Cap [Rotor (F)]";13,7602;J/°C
+"Cap [Shaft Ohang - Front]";62,2498;J/°C
+"Cap [Shaft - Front]";31,1249;J/°C
+"Cap [Magnet]";31,5769;J/°C
+"Cap [Housing - Active]";617,079;J/°C
+"Cap [Rotor Surface]";20,2995;J/°C
+"Cap [Rotor Lamination]";96,3217;J/°C
+"Cap [Stator Lam (Back Iron)]";286,343;J/°C
+"Cap [Stator Tooth]";288,554;J/°C
+"Cap [Stator Surface]";96,1847;J/°C
+"Cap [Mid Airgap]";0,005796;J/°C
+"Cap [Shaft - Center]";313,739;J/°C
+"Cap [Winding (Active)]";217,185;J/°C
+"Cap [Flange Mounted Plate]";6441,98;J/°C
+Cap[Mounting];6441,98;J/°C
+Cap[Winding];399,305;J/°C
+Cap[Stator];8538,02;J/°C
+Cap[Rotor];678,955;J/°C
+Cap[Motor];9216,97;J/°C
+"Cap [Magnet (R)]";4,51099;J/°C
+"Cap [Housing - Overhang (R)]";118,787;J/°C
+"Cap [Endcap - Rear]";118,787;J/°C
+"Cap [Bearing - Rear]";-6,22216;J/°C
+"Cap [End Space(R)]";-0,0287741;J/°C
+"Cap [EWdg (R)]";91,06;J/°C
+"Cap [Rotor (R)]";13,7602;J/°C
+"Cap [Shaft Ohang - Rear]";62,2498;J/°C
+"Cap [Shaft - Rear]";31,1249;J/°C
+
+End Space
+"h [ESpace] - EWdg Inner [Front]";31,04;W/m²/°C;
+"h [ESpace] - EWdg Outer [Front]";18,77;W/m²/°C;
+"h [ESpace] - EWdg Front [Front]";23,6;W/m²/°C;
+"h [ESpace] - EW Ext [Front]";0;W/m²/°C;
+"h [ESpace] - EWdg Inner [Rear]";31,04;W/m²/°C;
+"h [ESpace] - EWdg Outer [Rear]";18,77;W/m²/°C;
+"h [ESpace] - EWdg Rear [Rear]";23,6;W/m²/°C;
+"h [ESpace] - EW Ext [Rear]";0;W/m²/°C;
+"h [ESpace] - Magnet [Front]";43,79;W/m²/°C;
+"h [ESpace] - Magnet [Rear]";43,79;W/m²/°C;
+"h [ESpace] - Rotor [Front]";40,28;W/m²/°C;
+"h [ESpace] - Rotor [Rear]";40,28;W/m²/°C;
+"h [ESpace] - Shaft [Front]";37,9;W/m²/°C;
+"h [ESpace] - Shaft [Rear]";37,9;W/m²/°C;
+"h [ESpace] - Bearing [Front]";31,04;W/m²/°C;
+"h [ESpace] - Bearing [Rear]";31,04;W/m²/°C;
+"h [ESpace] - Endcap [Front]";26,64;W/m²/°C;
+"h [ESpace] - Endcap [Rear]";26,64;W/m²/°C;
+"h [ESpace] - Housing [Front]";18,77;W/m²/°C;
+"h [ESpace] - Housing [Rear]";18,77;W/m²/°C;
+"h [Ambient] - Shaft Extension (Outer) [Front]";37,9;W/m²/°C;
+"h [Ambient] - Shaft Extension (End) [Front]";0;W/m²/°C;
+"h [Ambient] - Shaft Extension (Outer) [Rear]";37,9;W/m²/°C;
+"h [Ambient] - Shaft Extension (End) [Rear]";27,27;W/m²/°C;
+"Rt [ESpace] - EWdg Inner [Front]";14,21;°C/W;
+"Rt [ESpace] - EWdg Outer [Front]";17,05;°C/W;
+"Rt [ESpace] - EWdg Front [Front]";11,5;°C/W;
+"Rt [ESpace] - EW Ext [Front]";1E009;°C/W;
+"Rt [ESpace] - EWdg Inner [Rear]";14,21;°C/W;
+"Rt [ESpace] - EWdg Outer [Rear]";17,05;°C/W;
+"Rt [ESpace] - EWdg Rear [Rear]";11,5;°C/W;
+"Rt [ESpace] - EW Ext [Rear]";1E009;°C/W;
+"Rt [ESpace] - Magnet [Front]";52,27;°C/W;
+"Rt [ESpace] - Magnet [Rear]";52,27;°C/W;
+"Rt [ESpace] - Rotor [Front]";27,65;°C/W;
+"Rt [ESpace] - Rotor [Rear]";27,65;°C/W;
+"Rt [ESpace] - Shaft [Front]";1E009;°C/W;
+"Rt [ESpace] - Shaft [Rear]";1E009;°C/W;
+"Rt [ESpace] - Bearing [Front]";1E009;°C/W;
+"Rt [ESpace] - Bearing [Rear]";1E009;°C/W;
+"Rt [ESpace] - Endcap [Front]";4,544;°C/W;
+"Rt [ESpace] - Endcap [Rear]";4,544;°C/W;
+"Rt [ESpace] - Housing [Front]";30,28;°C/W;
+"Rt [ESpace] - Housing [Rear]";30,28;°C/W;
+"Rt [Ambient] - Shaft Extension (Outer) [Front]";8,934;°C/W;
+"Rt [Ambient] - Shaft Extension (End) [Front]";1E009;°C/W;
+"Rt [Ambient] - Shaft Extension (Outer) [Rear]";8,934;°C/W;
+"Rt [Ambient] - Shaft Extension (End) [Rear]";21,13;°C/W;
+"EWdg Inner [F] -> End Space";0,4761;Watts;
+"EWdg Outer [F] -> End Space";0,2958;Watts;
+"EWdg Front [F] -> End Space";0,5087;Watts;
+"EWdg Inner [R] -> End Space";0,4372;Watts;
+"EWdg Outer [R] -> End Space";0,2629;Watts;
+"EWdg Rear [R] -> End Space";0,4608;Watts;
+"Magnet [F] -> End Space";-0,07198;Watts;
+"Magnet [R] -> End Space";-0,08347;Watts;
+"Rotor Lam [F] -> End Space";-0,1429;Watts;
+"Rotor Lam [R] -> End Space";-0,1646;Watts;
+"Shaft [F] -> End Space";0;Watts;
+"Shaft [R] -> End Space";0;Watts;
+"End Space -> Bearing [F]";0;Watts;
+"End Space -> Bearing [R]";0;Watts;
+"End Space -> Endcap [F]";0,9311;Watts;
+"End Space -> Endcap [R]";0,7941;Watts;
+"End Space -> Housing [F]";0,1346;Watts;
+"End Space -> Housing [R]";0,1188;Watts;
+"Shaft [F] -> Ambient";1,597;Watts;
+"Shaft [R] -> Ambient";2,249;Watts;
+"Area [ESpace] - Housing [Front]";1759;mm²;
+"Area [ESpace] - Housing [Rear]";1759;mm²;
+"Area [ESpace] - Endcap [Front]";8262;mm²;
+"Area [ESpace] - Endcap [Rear]";8262;mm²;
+"Area [ESpace] - Bearing [Front]";0;mm²;
+"Area [ESpace] - Bearing [Rear]";0;mm²;
+"Area [ESpace] - Shaft [Front]";0;mm²;
+"Area [ESpace] - Shaft [Rear]";0;mm²;
+"Area [ESpace] - Rotor [Front]";898;mm²;
+"Area [ESpace] - Rotor [Rear]";898;mm²;
+"Area [ESpace] - Magnet [Front]";436,9;mm²;
+"Area [ESpace] - Magnet [Rear]";436,9;mm²;
+"Area [ESpace] - EWdg Inner [F]";2267;mm²;
+"Area [ESpace] - EWdg Outer [F]";3126;mm²;
+"Area [ESpace] - EWdg Front [F]";3686;mm²;
+"Area [ESpace] - EWdg Inner [R]";2267;mm²;
+"Area [ESpace] - EWdg Outer [R]";3126;mm²;
+"Area [ESpace] - EWdg Rear [R]";3686;mm²;
+"Area [ESpace] - EW Ext [Front]";2100;mm²;
+"Area [ESpace] - EW Ext [Rear]";2100;mm²;
+
+Winding
+"Copper Diameter";0,7112;mm;
+"Winding Depth";13,42;mm;
+"Slot Depth (Windable)";13,67;mm;
+Conductors/Slot;190;;
+"Wedge Depth";2,344;mm;
+"Tang Depth";2,344;mm;
+"Periphery [Liner-Lam Gap (Slot Bottom)]";8,612;mm;
+"Periphery [Liner-Lam Gap (Slot Filet)]";0;mm;
+"Periphery [Liner-Lam Gap (Tooth Side)]";25,92;mm;
+"Winding Periphery";527;mm;
+"Armature Copper Loss Ratio [Active]";0,4719;;
+"Armature Copper Loss Ratio [Front EndWdg]";0,264;;
+"Armature Copper Loss Ratio [Rear EndWdg]";0,264;;
+"Copper Slot Fill (Wdg Area)";0,4356;;
+"Wire Slot Fill (Slot Area)";0,4346;;
+"Copper Slot Fill (Slot Area)";0,3806;;
+"Heavy Build Slot Fill";0,6333;;
+"Slot Area";198,3;mm²;
+"Winding Area (+Liner)";184,1;mm²;
+"Wedge Area";14,21;mm²;
+"Slot Opening Area";2,979;mm²;
+"Liner-Lam Imp Area";0;mm²;
+"Impreg Area";87,08;mm²;
+"Liner Area";10,85;mm²;
+"Coil Divider Area";0;mm²;
+"Effective Wire k Value [Front]";3,157;W/m/°C;
+"Effective Wire k Value [Active]";3,157;W/m/°C;
+"Effective Wire k Value [Rear]";3,157;W/m/°C;
+"Effective Radial k Value [Front]";0,9505;W/m/°C;
+"Effective Tangential k Value [Front]";0,9505;W/m/°C;
+"Effective Axial k Value [Front]";274;W/m/°C;
+"Effective Radial k Value [Active]";0,9505;W/m/°C;
+"Effective Tangential k Value [Active]";0,9505;W/m/°C;
+"Effective Axial k Value [Active]";274;W/m/°C;
+"Effective Radial k Value [Rear]";0,9505;W/m/°C;
+"Effective Tangential k Value [Rear]";0,9505;W/m/°C;
+"Effective Axial k Value [Rear]";274;W/m/°C;
+"Volume Copper EWdg Front";1,762E004;mm³;
+"Volume Copper Active";3,659E004;mm³;
+"Volume Copper EWdg Rear";1,762E004;mm³;
+"Outer diameter EWdg Front";99,5;mm;
+"Inner diameter EWdg Front";72,16;mm;
+"Outer diameter EWdg Rear";99,5;mm;
+"Inner diameter EWdg Rear";72,16;mm;
+"EWdg Layer Cond Mult";0;;
+"Winding Loss Proportion (Cuboid1)";0,5052;;
+"Winding Loss Proportion (Cuboid2)";0,4948;;
+"Total Cuboid Area";55,24;mm²;
+"Length of Active winding section";40,4;mm;
+
+Miscellaneous
+"Housing Length [Active]";40,4;mm;
+"Housing Length [Front]";0;mm;
+"Housing Length [Rear]";0;mm;
+"Housing Bore [Active]";112;mm;
+"Housing Bore [Front]";112;mm;
+"Housing Bore [Rear]";112;mm;
+"Fin Number";36;;
+"Fin Spacing [Average]";8,25;mm;
+"Fin Height [Average]";14,31;mm;
+"Fin_Efficiency_Active (S1)";0,9986;;
+"Fin Efficiency [Front]";1;;
+"Fin Efficiency [Rear]";1;;
+"Corner Cutout Spacing";36,77;mm;
+"Corner Cutout Depth";24;mm;
+"Area [Housing - Active Total]";6,227E004;mm²;
+"Area [Housing - Front Total]";0;mm²;
+"Area [Housing - Rear Total]";0;mm²;
+"Housing Convection Inlet Area";0;mm²;
+"Air Conductivity [Tambient]";0,02607;W/m/°C;
+"Air Density [Tambient]";1,184;kg/m³;
+"Air Specific Heat [Tambient]";1006;J/kg/°C;
+"Air Dynamic Viscosity [Tambient]";1,833E-005;kg/m/s;
+"Air Kinematic Viscosity [Tambient]";1,548E-005;m2/s;
+"Air Prandtl Number [Tambient]";0,7072;;
+"Air Conductivity [Tsupplied]";0,03171;W/m/°C;
+"Air Density [Tsupplied]";0,9461;kg/m³;
+"Air Specific Heat [Tsupplied]";1011;J/kg/°C;
+"Air Dynamic Viscosity [Tsupplied]";2,175E-005;kg/m/s;
+"Air Kinematic Viscosity [Tsupplied]";2,298E-005;m2/s;
+"Air Prandtl Number [Tsupplied]";0,6933;;
+"Airgap Length";0,6;mm;
+"Re Airgap Axial";0;;
+"Re Airgap Rotational";415,3;;
+"Re Airgap Effective";207,6;;
+"Taylor Airgap";28,59;;
+"Taylor Critical (Transition lower limit)";41,73;;
+"Taylor Critical (Transition upper limit)";50,08;;
+"[Airgap] - h";45,85;W/m²/°C;
+"Airgap radius ratio";0,9814;;
+"Airgap Kinematic Viscosity";1,724E-005;m2/s;
+"Airgap Prandtl";0,7031;;
+"Airgap Conductivity";0,02751;W/m/°C;
+"Airgap Temperature (Average)";43,67;°C;
+"Calculated Windage Loss";0;Watts;
+"Nu Taylor";2;;
+"Nu Mills";7,54;;
+"Nu Gnielinski";2,957E006;;
+"Nu SimmersConey";0;;
+"Nu Gazley";2,143;;
+"Nu KosterinFinatev";1,825;;
+"Nu TachibanaFukui";1,028;;
+"Nu KuzayScott";0;;
+"Nu ChildsTurner";0;;
+"Nu Airgap";2;;
+"Airgap Correlation";Taylor;;
+"Airgap Axial Velocity";0;m/s;
+"Airgap Rotational Velocity";2,983;m/s;
+"Airgap effective Velocity";2,983;m/s;
+"Rotor Peripheral Velocity";5,966;m/s;
+"Number of Equations";57;;
+"Highest Node Number";374;;
+"Steady State Iterations";6;;
+"Steady State Convergence Error Max";0,01898;;
+"dT [Winding(Average) - Ambient]";25,45;°C;
+"dT [Winding(Maximum) - Ambient]";27,18;°C;
+"dT [Winding(Average) - Housing]";9,083;°C;
+"dT [Winding(Maximum) - Housing]";10,81;°C;
+"dT [Housing - Ambient]";16,37;°C;
+"Rt [Winding(Average) - Ambient]";0,9336;°C/W;
+"Rt [Winding(Maximum) - Ambient]";0,997;°C/W;
+"Rt [Winding(Average) - Ambient](total losses)";0,5233;°C/W;
+"Rt [Winding(Maximum) - Ambient](total losses)";0,5588;°C/W;
+"Rt [Winding(Average) - Housing]";0,3332;°C/W;
+"Rt [Winding(Maximum) - Housing]";0,3965;°C/W;
+Tc[Winding];133;secs;
+Tc[Stator];2873;secs;
+Tc[Motor];3102;secs;
+"Shaft Speed Thermal";1800;rpm;
+
+Node Temperatures
+1,"Housing",41,37,°C
+2,"EC_OH_F",40,2,°C
+4,"ECap_F",40,04,°C
+5,"Plate",39,43,°C
+6,"EC_OH_R",41,28,°C
+8,"ECap_R",41,27,°C
+9,"Stator_Yoke",44,88,°C
+11,"Stat_Surface",46,76,°C
+12,"Rot_Surface",40,57,°C
+13,"Magnet",40,51,°C
+15,"Rot_Lam_Yoke",40,31,°C
+24,"Shaft_OH_R",39,62,°C
+26,"Rotor_ES_F",44,28,°C
+27,"Rotor_ES_R",44,88,°C
+65,"Bearing_Front",39,83,°C
+66,"Bearing_Rear",40,43,°C
+124,"Rotor_F",40,32,°C
+125,"Rotor_R",40,33,°C
+126,"Magnet_F",40,51,°C
+127,"Magnet_R",40,51,°C
+330,"EWdg_Outer_F(C1)",49,32,°C
+332,"EWdg_End_F(C1)",50,01,°C
+333,"EWdg_Front_F(C1)",49,54,°C
+334,"EWdg_Rear_F(C1)",50,13,°C
+335,"EWdg_F (Average)(C1)",49,93,°C
+336,"EWdg_Outer_R(C1)",49,36,°C
+338,"EWdg_End_R(C1)",50,02,°C
+339,"EWdg_Front_R(C1)",50,12,°C
+340,"EWdg_Rear_R(C1)",49,59,°C
+341,"EWdg_R (Average)(C1)",49,94,°C
+342,"Wedge",50,61,°C
+343,"SlotCentre(C1)",50,67,°C
+344,"Liner(C1)",47,59,°C
+345,"Liner_yoke",46,56,°C
+348,"Wdg_F(C1)",49,78,°C
+349,"Wdg_R(C1)",49,79,°C
+350,"Winding (Avg)(C1)",49,64,°C
+351,"Tooth(C1)",45,98,°C
+353,"EWdg_Outer_F(C2)",50,74,°C
+354,"EWdg_Inner_F(C2)",51,04,°C
+355,"EWdg_End_F(C2)",51,22,°C
+356,"EWdg_Front_F(C2)",50,71,°C
+357,"EWdg_Rear_F(C2)",51,41,°C
+358,"EWdg_F (Average)(C2)",51,18,°C
+359,"EWdg_Outer_R(C2)",50,73,°C
+360,"EWdg_Inner_R(C2)",51,09,°C
+361,"EWdg_End_R(C2)",51,23,°C
+362,"EWdg_Front_R(C2)",51,4,°C
+363,"EWdg_Rear_R(C2)",50,76,°C
+364,"EWdg_R (Average)(C2)",51,19,°C
+366,"SlotCentre(C2)",52,18,°C
+367,"Liner(C2)",48,68,°C
+370,"Wdg_Inner_C(C2)",51,2,°C
+371,"Wdg_F(C2)",51,09,°C
+372,"Wdg_R(C2)",51,1,°C
+373,"Winding (Avg)(C2)",51,01,°C
+374,"Tooth(C2)",46,8,°C
+

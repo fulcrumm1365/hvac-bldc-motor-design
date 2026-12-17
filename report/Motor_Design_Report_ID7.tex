@@ -1,0 +1,766 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=SteelBlue]{hyperref}
+
+% Color palette
+\definecolor{NavyBlue}{RGB}{27,54,93}
+\definecolor{SteelBlue}{RGB}{0,114,178}
+\definecolor{TealAccent}{RGB}{0,158,115}
+\definecolor{RowTint}{RGB}{242,246,251}
+\definecolor{PassBg}{RGB}{226,239,218}
+\definecolor{WarnBg}{RGB}{252,228,214}
+\definecolor{BoxBg}{RGB}{245,248,252}
+\definecolor{RuleGray}{RGB}{180,192,208}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyBlue}}{\thesection.}{0.6em}{}[\vspace{-0.4em}\color{RuleGray}\rule{\textwidth}{0.7pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{SteelBlue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{NavyBlue}}{\thesubsubsection}{0.5em}{}
+
+% Caption styling
+\captionsetup{font=small,labelfont={bf,color=NavyBlue},margin=0.4cm}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Electrical Motor Design Assignment --- ID 7 (HVAC Compressor BPM Motor)}
+\fancyhead[R]{\small\color{gray}500 W | 1800 rpm | 310 V DC}
+\fancyfoot[L]{\small\color{gray}Analytical Design, Electromagnetic \& Thermal Analysis (Ansys Motor-CAD v14.1.5)}
+\fancyfoot[R]{\small\color{NavyBlue}\bfseries Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Helper command for styled callout boxes without external packages
+\newcommand{\infobox}[2]{%
+  \vspace{0.4em}\noindent
+  \fcolorbox{NavyBlue}{BoxBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      \vspace{0.25em}
+      {\bfseries\color{NavyBlue}#1}\par\vspace{0.25em}
+      #2
+      \vspace{0.25em}
+    \end{minipage}%
+  }\vspace{0.4em}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\begin{document}
+
+% =============================================================================
+% COVER PAGE
+% =============================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.6cm}
+  \includegraphics[width=3.6cm]{ytu_logo.png}\par
+  \vspace{0.5cm}
+  {\large\bfseries\color{NavyBlue} YILDIZ TECHNICAL UNIVERSITY}\par
+  \vspace{0.15cm}
+  {\normalsize\color{gray} Electrical Motor Design Assignment}\par
+
+  \vspace{1.2cm}
+  {\LARGE\bfseries\color{NavyBlue} Design and Coupled Electromagnetic--Thermal Analysis of a 500\,W, 1800\,rpm, 310\,V DC Brushless Permanent Magnet Motor for an HVAC Compressor}\par
+
+  \vspace{0.5cm}
+  {\normalsize\color{gray} Analytical Design, Finite-Element Electromagnetic Analysis, Coupled Thermal Modeling \& Iterative Optimization}\par
+
+  \vspace{1.1cm}
+  \includegraphics[width=0.64\textwidth]{../figures/plots/fig_mcad_geometry_pair.png}\par
+  {\footnotesize\color{gray} Final 12-Slot / 10-Pole Surface-Mounted Radial BPM Motor Geometry (Ansys Motor-CAD v14.1.5)}
+
+  \vfill
+  \resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{@{}rl@{}}
+    \toprule
+    Student Name: & Vahid Sabri \\
+    Student ID: & 2406A607 \\
+    Assigned Application: & HVAC Compressor (Student ID Last Digit: 7) \\
+    Rated Specifications: & 500\,W, 2.653\,Nm, 1800\,rpm, 310\,V DC, $I_{\text{DC}} \le 2.0$\,A, $\eta \ge 88\%$ \\
+    Selected Topology: & 12-Slot / 10-Pole Surface-Mounted BPM, 3-Step 6$^\circ$ Rotor Skew \\
+    Tools Used: & Microsoft Excel (\texttt{bldc\_design.xlsx}), Ansys Motor-CAD v14.1.5, Python ActiveX \\
+    Submission Date: & December 17, 2026 \\
+    \bottomrule
+  \end{tabular}
+}
+  \vspace*{0.6cm}
+\end{titlepage}
+
+% =============================================================================
+% EXECUTIVE SUMMARY & TOC
+% =============================================================================
+\newpage
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+This report presents the complete analytical design, finite-element electromagnetic modeling, steady-state and transient coupled thermal verification, and three-stage iterative optimization of a 500\,W, 1800\,rpm, 310\,V DC permanent magnet synchronous / brushless permanent magnet (BPM) motor tailored for an HVAC compressor (Assignment ID 7).
+
+An inner-rotor 12-slot / 10-pole surface-mounted radial BPM topology with double-layer fractional-slot concentrated windings ($k_w = 0.933$, periodicity $2$, fundamental frequency $f_s = 150$\,Hz) was selected to balance high efficiency, compact active volume, short end-windings, zero unbalanced magnetic pull, and minimal acoustic excitation. Core laminations use 0.5\,mm \texttt{M350-50A} electrical steel, rotor poles employ high-temperature sintered NdFeB \texttt{N30UH} magnets ($T_{\max} = 180^\circ\text{C}$), and cooling is achieved passively via a totally enclosed non-ventilated (TENV) axially finned aluminium housing mounted to the compressor flange at $25^\circ\text{C}$ ambient temperature.
+
+Starting from the Excel analytical baseline (\texttt{bldc\_design.xlsx}), three fully coupled E-Magnetic $\leftrightarrow$ Thermal iterations were executed in Ansys Motor-CAD v14.1.5:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Iteration 1 (Initial Analytical Baseline): 95 turns/coil, 112\,mm stator OD, solid 47\,mm shaft, 140\,mm housing. Produced 617.3\,W and 2.148\,A DC input current, exceeding the 310\,V DC voltage ceiling ($V_{\text{LL}} = 234.9$\,V rms $> 219.2$\,V rms) and the 2.0\,A DC limit, with a heavy total mass of 4.852\,kg.
+  \item Iteration 2 (Voltage \& Mass Optimization): Reduced winding turns to 80, trimmed stator OD to 110\,mm, introduced a hollow shaft (47/35\,mm) and compact 122\,mm finned housing, and applied $2^\circ$ MTPA phase advance. All electrical and thermal limits passed (505.3\,W, 2.681\,Nm, 92.04\% efficiency, 1.771\,A DC, 3.455\,kg total mass --- a 28.8\% weight reduction), but unskewed torque ripple (7.78\%) and cogging torque (209.2\,mNm) remained elevated for a quiet HVAC compressor.
+  \item Iteration 3 (Final Low-Ripple Acoustic Refinement): Added 3-step $6^\circ$ mechanical rotor skew ($[-2^\circ, 0^\circ, +2^\circ]$, matching one exact cogging period $360^\circ/\mathrm{LCM}(12,10)=6^\circ$), 0.5\,mm slot corner fillets, and 2.8\,mm magnet thickness over a 46.5/34.5\,mm hollow shaft. Coupled hot convergence achieved 503.10\,W ($+0.62\%$ deviation from 500\,W), 2.669\,Nm ($+0.60\%$ from 2.653\,Nm), 92.03\% efficiency ($+4.03\%$ above the 88\% minimum), 1.763\,A DC input current ($\le 2.0$\,A), 1.01\% torque ripple ($-87\%$ vs.\ Iter~2), 0.45\,mNm cogging torque ($-99.8\%$), and 0.253\% back-EMF THD. Steady-state winding hotspot temperature stabilized at $50.36^\circ\text{C}$ (Class F margin $> 104^\circ\text{C}$) and magnet temperature at $40.12^\circ\text{C}$ (margin $\approx 140^\circ\text{C}$), confirming complete electrical, electromagnetic, and thermal feasibility.
+\end{itemize}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+
+% =============================================================================
+% SECTION 1: INTRODUCTION AND APPLICATION DESCRIPTION
+% =============================================================================
+\section{Introduction and Application Description}
+
+Modern Heating, Ventilation, and Air Conditioning (HVAC) systems increasingly replace fixed-speed single-phase induction compressor drives with variable-speed inverter-fed permanent magnet motors. Variable-speed compressor modulation allows cooling and heating capacity to track thermal load continuously, reducing cycling losses, lowering acoustic emissions, and raising Seasonal Energy Efficiency Ratio (SEER) by 20--35\%.
+
+The assigned application (Document~1, ID~7) [\ref{ref:course}] is a 500\,W, 1800\,rpm HVAC compressor drive powered from a 310\,V DC link. This 310\,V DC bus directly corresponds to a single-phase rectified $220\text{--}230\text{\,V}_{\text{rms}}$ AC residential/commercial mains supply ($\sqrt{2} \times 220\text{\,V} \approx 311\text{\,V}$). Key application-driven engineering requirements for an HVAC compressor motor include:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item High Continuous Efficiency (S1 Duty): HVAC compressors operate continuously for thousands of hours per year; exceeding the 88\% minimum efficiency target directly reduces electricity consumption and heat rejection.
+  \item Low Torque Ripple and Cogging Torque: Compressor housings radiate low-frequency electromagnetic vibration and acoustic noise into living or working spaces. Minimizing cogging torque and torque ripple is therefore critical for quiet, vibration-free operation.
+  \item Inverter Compatibility \& Voltage Headroom: Under sinusoidal space-vector / circle-tracking PWM from a 310\,V DC bus, the maximum available fundamental line-to-line RMS voltage is $V_{\text{LL,max}} = 310/\sqrt{2} = 219.2\text{\,V}_{\text{rms}}$. The motor must deliver full rated torque at 1800\,rpm with sufficient voltage margin while respecting the 2.0\,A maximum DC input current limit.
+  \item Thermal Reliability and Demagnetization Immunity: Continuous operation inside compact HVAC enclosures requires conservative current density, robust thermal paths, Class~F/H winding insulation, and high-coercivity UH-grade permanent magnets resistant to irreversible demagnetization even under elevated ambient or fault conditions.
+\end{enumerate}
+
+% =============================================================================
+% SECTION 2: MOTOR DESIGN REQUIREMENTS
+% =============================================================================
+\section{Motor Design Requirements}
+
+Per \textit{Document 1 (Motor Design Specifications)} and \textit{Document 2 (Assignment Requirements and Instructions)} [\ref{ref:course}], the assigned design parameters for Student ID ending in 7 are summarized in Table~\ref{tab:specs}. Because rated output power exceeds 100\,W, the acceptable tolerance on rated mechanical shaft power and rated shaft torque is $\pm 5\%$. Voltage and speed must be maintained exactly, while DC input current ($\le 2.0$\,A), efficiency ($\ge 88\%$), and component temperatures represent strict compliance limits rather than equality targets.
+
+\begin{table}[H]
+  \centering
+  \caption{Assigned Motor Design Specifications and Constraints (ID 7 --- HVAC Compressor).}
+  \label{tab:specs}
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccl@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Parameter} & \color{white}\textbf{Symbol} & \color{white}\textbf{Specified Value} & \color{white}\textbf{Acceptable Range / Limit} & \color{white}\textbf{Classification} \\
+    \midrule
+    Application & --- & HVAC compressor & Continuous duty (S1) & Operating profile \\
+    \rowcolor{RowTint}
+    Rated Mechanical Output Power & $P_{\text{out}}$ & 500\,W & 475--525\,W ($\pm 5\%$) & Numerical target \\
+    Rated Shaft Torque & $T_{\text{out}}$ & 2.653\,Nm & 2.520--2.785\,Nm ($\pm 5\%$) & Numerical target \\
+    \rowcolor{RowTint}
+    Rated Rotational Speed & $n$ & 1800\,rpm & 1800\,rpm (fixed) & Fixed operating point \\
+    DC Supply Bus Voltage & $V_{\text{DC}}$ & 310\,V & 310\,V DC (fixed) & Fixed supply \\
+    \rowcolor{RowTint}
+    Maximum DC Input Current & $I_{\text{DC,max}}$ & 2.0\,A & $\le 2.0$\,A & Upper limit \\
+    Minimum System Efficiency & $\eta_{\min}$ & 88\% & $\ge 88.0\%$ & Lower limit \\
+    \rowcolor{RowTint}
+    Initial Ambient Temperature & $T_{\text{amb}}$ & $25^\circ\text{C}$ & $25^\circ\text{C}$ (Part D) & Thermal boundary \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+Checking basic power consistency confirms physical feasibility at the design point:
+\begin{equation}
+  P_{\text{in,max@88\%}} = \frac{P_{\text{out}}}{\eta_{\min}} = \frac{500}{0.88} = 568.18\text{\,W}, \qquad
+  I_{\text{DC}} = \frac{P_{\text{in}}}{V_{\text{DC}}} = \frac{568.18}{310} = 1.833\text{\,A} \le 2.0\text{\,A}.
+\end{equation}
+Thus, any design achieving $\eta \ge 88\%$ at 500\,W automatically stays comfortably below the 2.0\,A DC current ceiling with an 8--12\% margin.
+
+% =============================================================================
+% SECTION 3: TOPOLOGY AND MATERIAL SELECTION
+% =============================================================================
+\section{Topology and Material Selection}
+
+\subsection{Motor Type and Topology Justification}
+Four candidate topologies were evaluated for a 500\,W, 1800\,rpm HVAC compressor motor [\ref{ref:hendershot}, \ref{ref:hanselman}]:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Induction Motor (IM): Rugged and low-cost, but rotor $I^2R$ slip losses and magnetizing current typically cap efficiency at 78--84\% in the 500\,W frame size, failing the 88\% efficiency requirement.
+  \item Switched Reluctance Motor (SRM): Magnet-free and fault-tolerant, but suffers from high torque ripple and severe radial acoustic noise, making it poorly suited for residential/commercial HVAC compressors.
+  \item Interior Permanent Magnet (IPM) Motor: Excels in wide-speed field-weakening traction drives, but adds rotor bridge leakage flux, punching complexity, and higher cost without significant benefit at a constant-speed 1800\,rpm compressor operating point.
+  \item Inner-Rotor Surface-Mounted Radial BPM / PMSM (Selected): Eliminates rotor copper loss entirely, achieves $>90\%$ efficiency at 500\,W, provides high torque density and near-unity power factor under sinusoidal FOC/inverter drive, offers simple parallel-tooth stator construction, and enables straightforward passive stator housing cooling (TENV).
+\end{itemize}
+
+\subsection{Slot/Pole Combination Selection}
+Using the Emetor fractional-slot winding matrix [\ref{ref:emetor}] recommended in the course design guide [\ref{ref:course}], balanced concentrated-winding (green) slot/pole combinations were compared for $1800$\,rpm operation:
+\begin{table}[H]
+  \centering
+  \caption{Comparison of Candidate Concentrated-Winding Slot/Pole Combinations at 1800\,rpm.}
+  \label{tab:slotpole}
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Slots / Poles ($N_s / N_m$)} & \color{white}\textbf{$q$ (SPP)} & \color{white}\textbf{Winding Factor $k_w$} & \color{white}\textbf{Freq. $f_s$ [Hz]} & \color{white}\textbf{Periodicity} & \color{white}\textbf{$\mathrm{LCM}(N_s,N_m)$} & \color{white}\textbf{Assessment} \\
+    \midrule
+    12 / 8  & 0.50 & 0.866 & 120 & 4 & 24 & Lower $k_w$, larger cogging period ($15^\circ$) \\
+    \rowcolor{PassBg}
+    12 / 10 (Selected) & 0.40 & 0.933 & 150 & 2 & 60 & High $k_w$, low $f_s$, tiny $6^\circ$ cogging, zero UMP \\
+    15 / 14 & 0.36 & 0.951 & 210 & 1 & 210 & Periodicity $= 1 \Rightarrow$ Unbalanced magnetic pull (UMP) \\
+    \rowcolor{RowTint}
+    18 / 12 & 0.50 & 0.866 & 180 & 6 & 36 & Lower $k_w$, higher core loss \\
+    24 / 16 (Template) & 0.50 & 0.866 & 240 & 8 & 48 & Pancake aspect ratio, high $f_s$ (240\,Hz), $\eta < 88\%$ \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+The 12-slot / 10-pole double-layer concentrated winding ($q = 12/(3\times 10) = 0.4$) was selected because it delivers a high fundamental winding factor ($k_w = 0.933$ [\ref{ref:emetor}]), moderate electrical frequency ($f_s = 150$\,Hz, minimizing iron eddy-current losses), even symmetry periodicity ($\gcd(12,10) = 2$, eliminating unbalanced radial magnetic pull on compressor bearings), short non-overlapping end-windings (reducing copper weight and $I^2R$ loss), and a high cogging order $\mathrm{LCM}(12,10)=60$ (giving a $6^\circ$ mechanical cogging period that is easily cancelled by a $6^\circ$ rotor skew) [\ref{ref:hendershot}, \ref{ref:hanselman}].
+
+\subsection{Material Selection}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Stator and Rotor Laminations --- \texttt{M350-50A} (0.5\,mm silicon steel): Standard industrial non-oriented electrical steel with saturation knee above $1.6\text{--}1.7$\,T, stacking factor $K_i = 0.95$, density $7650\text{\,kg/m}^3$, resistivity $4.4\times 10^{-7}\,\Omega\cdot\text{m}$, and Steinmetz loss coefficients $K_h = 182.455\text{\,W/m}^3$ and $K_e = 1.34676\text{\,W/m}^3$. Well suited for $f_s = 150$\,Hz without incurring the high cost of ultra-thin 0.20\,mm traction steels.
+  \item Permanent Magnets --- Sintered NdFeB \texttt{N30UH} (Motor-CAD DB) / \texttt{N38UH} (Analytical): Ultra-High-temperature (UH) grade rated up to $180^\circ\text{C}$. In Motor-CAD's standard library, \texttt{N30UH} provides $B_r(20^\circ\text{C}) = 1.125$\,T, $\mu_r = 1.05$, $\alpha_{B_r} = -0.12\%/^\circ\text{C}$, $H_{cJ} = 1500\text{\,kA/m}$, and $\rho = 7500\text{\,kg/m}^3$, ensuring complete immunity to thermal demagnetization.
+  \item Armature Windings --- \texttt{Copper (Pure)}, Class F Insulation ($155^\circ\text{C}$): Resistivity $\rho_{20} = 1.724\times 10^{-8}\,\Omega\cdot\text{m}$, temperature coefficient $\alpha_{\text{Cu}} = 0.00381\text{--}0.00393\text{\,K}^{-1}$, density $8933\text{\,kg/m}^3$, thermal conductivity $401\text{\,W/(m}\cdot\text{K)}$.
+  \item Housing --- \texttt{Aluminium (Alloy 195 Cast)}: Lightweight ($\rho = 2790\text{\,kg/m}^3$) with high thermal conductivity ($k = 168\text{\,W/(m}\cdot\text{K)}$) for effective passive heat transfer through external axial cooling fins and the compressor mounting flange.
+\end{itemize}
+
+% =============================================================================
+% SECTION 4: ANALYTICAL MOTOR DESIGN CALCULATIONS (PART A)
+% =============================================================================
+\section{Analytical Motor Design Calculations (Part A)}
+
+All analytical sizing equations were implemented dynamically with live formulas in \texttt{bldc\_design.xlsx} (\texttt{Sheet1} and \texttt{ID7\_Summary}), following standard electrical machine and permanent-magnet motor sizing theory [\ref{ref:pyrhonen}, \ref{ref:hanselman}, \ref{ref:lipo}]. Key assumptions and step-by-step calculations are detailed below.
+
+\subsection{Electrical, Mechanical, and Frequency Sizing}
+From the rated specifications ($P_{\text{out}} = 0.5$\,kW, $n = 1800$\,rpm, $V_{\text{DC}} = 310$\,V, target $\eta_d = 0.88$):
+\begin{align}
+  n_s &= \frac{n}{60} = 30\text{\,rps}, \qquad \omega_m = 2\pi n_s = 188.50\text{\,rad/s}, \qquad f_s = \frac{n N_m}{120} = \frac{1800 \times 10}{120} = 150\text{\,Hz}, \\
+  T_{\text{out}} &= \frac{P_{\text{out}}}{\omega_m} = \frac{500}{188.50} = 2.6526\text{\,Nm}, \qquad P_{\text{in}} = \frac{P_{\text{out}}}{\eta_d} = 568.18\text{\,W}, \\
+  I_t &= I_{\text{ph,pk}} = \frac{P_{\text{in}}}{V_{\text{DC}}} = 1.8328\text{\,A}, \qquad I_{\text{ph,rms}} = I_{\text{ph,pk}}\sqrt{\frac{2}{3}} = 1.4965\text{\,A}.
+\end{align}
+
+\subsection{TRV, Main Dimensions, and Air Gap}
+For a compact TENV surface-PM motor, following $D^2L$ shear-stress sizing [\ref{ref:pyrhonen}, \ref{ref:lipo}], a conservative Torque per Rotor Volume of $\mathrm{TRV} = 20\text{\,kNm/m}^3$ and magnetic/electrical loadings of $B_{\text{av}} = 0.80$\,T and $ac = 20\text{\,kA/m}$ are selected, with an aspect ratio $a_r = L_{\text{stk}}/\tau_p = 2.0$ to avoid a flat pancake geometry:
+\begin{align}
+  D^2 L &= \frac{4\,T_{\text{out}}}{\pi\,\mathrm{TRV}} = \frac{4 \times 2.6526}{\pi \times 20\times 10^3} = 1.6887\times 10^{-4}\text{\,m}^3 = 168{,}869\text{\,mm}^3, \\
+  D &= \left(\frac{D^2 L \cdot N_m}{\pi \cdot a_r}\right)^{1/3} = \left(\frac{168{,}869 \times 10}{\pi \times 2.0}\right)^{1/3} = 64.53\text{\,mm}, \\
+  \tau_p &= \frac{\pi D}{N_m} = 20.27\text{\,mm}, \qquad L_{\text{stk,ig}} = \frac{D^2 L}{D^2} = 40.55\text{\,mm}.
+\end{align}
+Using the empirical air-gap guideline from the course design guide [\ref{ref:course}], $\delta = 0.2 + 2\sqrt{DL} = 0.30$\,mm ($D = 0.0645$\,m, $L = 0.0405$\,m). To ensure robust mechanical clearance for compressor shaft deflection and minimize slot-harmonic eddy losses in the surface magnets, the air gap is selected as $g = 0.60$\,mm.
+
+\subsection{Air-Gap Flux, Magnet Sizing, and Winding Turns}
+Total air-gap flux, pole flux, and stator tooth flux [\ref{ref:pyrhonen}] are:
+\begin{equation}
+  \phi_{\text{tot,ig}} = B_{\text{av}}\,\pi D L_{\text{stk,ig}} = 6.576\text{\,mWb}, \qquad
+  \phi_p = \frac{\phi_{\text{tot,ig}}}{N_m} = 0.658\text{\,mWb}, \qquad
+  \phi_{\text{st}} = \frac{\phi_{\text{tot,ig}}}{N_s} = 0.548\text{\,mWb}.
+\end{equation}
+With EMF voltage factor $g_{\text{emf}} = 2 E_{\text{ph}}/V_{\text{DC}} = 0.89$, winding factor $k_w = 0.933$, skew/slope factor $k_s = 1.0$, and parallel paths $N_p = 1$:
+\begin{align}
+  E_{\text{ph}} &= 0.5\,g_{\text{emf}}\,V_{\text{DC}} = 137.95\text{\,V}, \\
+  N_{t,\text{ph,ig}} &= \frac{E_{\text{ph}}}{2\,k_w\,k_s\,\phi_{\text{tot,ig}}\,n_s} = 374.7 \;\Rightarrow\; N_{tc,\text{ig}} = \frac{3\,N_p\,N_{t,\text{ph,ig}}}{N_s} = 93.68 \;\xrightarrow{\text{ceil}}\; N_{tc} = 94\text{\,turns/coil}.
+\end{align}
+Rounding $N_{tc}$ to 94 gives $N_{t,\text{ph}} = 376$ effective turns/phase ($+0.35\%$ rounding error), adjusting the active stack length to $L_{\text{stk}} = 40.41$\,mm ($N_{\text{lam}} = \mathrm{round}(L_{\text{stk}}K_i/0.5) = 77$ laminations) and total flux to $\phi_{\text{tot}} = 6.554$\,mWb.
+
+Using permanent-magnet magnetic circuit sizing [\ref{ref:hendershot}, \ref{ref:hanselman}] with magnet arc ratio $g_m = 0.85$ ($\alpha_m = 30.6^\circ\text{ mech} = 153^\circ\text{ elec}$), leakage factor $K_l = 0.90$, reluctance factor $K_r = 1.15$, and \texttt{N38UH} parameters ($B_r = 1.2471$\,T, $\mu_R = 0.987$, $H_c = -1005.3$\,kA/m):
+\begin{align}
+  d_m &= \frac{B_{\text{av}}\,\mu_R\,K_l\,K_r\,g_m\,g}{g_m K_l B_r - B_{\text{av}}} = 2.71\text{\,mm}, \qquad B_m = \frac{B_{\text{av}}}{K_l g_m} = 1.046\text{\,T} \;\left(\frac{B_m}{B_r} = 0.839\right), \\
+  H_m &= -\frac{B_{\text{av}}\,g\,K_r}{\mu_0\,d_m} = -162.3\text{\,kA/m} \;\left(\frac{H_c}{H_m} = 6.19\text{ demagnetization safety factor}\right).
+\end{align}
+
+\subsection{Conductor, Slot, Tooth, Yoke, and Rotor Dimensions}
+Selecting an initial current density $J_{\text{sw}} = 4.0\text{\,A/mm}^2$ ($< 5\text{\,A/mm}^2$ to enable passive natural-convection cooling per the course design guide [\ref{ref:course}]) and slot fill factor $K_f = 0.42$:
+\begin{align}
+  A_{\text{cu,1}} &= \frac{I_{\text{ph,rms}}}{J_{\text{sw}}} = 0.374\text{\,mm}^2 \;\Rightarrow\; d_{\text{bare,req}} = 0.690\text{\,mm}, \\
+  \text{SWG 22} &: d_{\text{cu}} = 0.7112\text{\,mm},\quad A_{\text{SWG22}} = 0.3973\text{\,mm}^2, \\
+  J_{\text{actual}} &= \frac{1.4965}{0.3973} = 3.77\text{\,A/mm}^2, \qquad A_{\text{cu,slot}} = 2\,N_{tc}\,A_{\text{cu,1}} = 70.34\text{\,mm}^2, \qquad A_{\text{slot,gross}} = \frac{A_{\text{cu,slot}}}{K_f} = 167.47\text{\,mm}^2.
+\end{align}
+Targeting $B_{\text{st}} = 1.6$\,T in stator teeth and $B_{\text{sy}} = B_{\text{ry}} = 1.5$\,T in stator and rotor back-iron (correctly accounting for the flux split $\phi_p/2$ in each yoke path) [\ref{ref:pyrhonen}, \ref{ref:lipo}]:
+\begin{align}
+  w_{\text{st}} &= \frac{\phi_{\text{st}}}{B_{\text{st}}\,L_{\text{stk,ig}}\,K_i} = 8.89\text{\,mm}, \qquad w_{\text{sy}} = w_{\text{ry}} = \frac{\phi_p}{2\,B_{\text{sy}}\,L_{\text{stk,ig}}\,K_i} = 5.69\text{\,mm}.
+\end{align}
+With slot opening $b_{s0} = 2.0$\,mm, $h_{s0} = 1.0$\,mm, and $h_{s1} = 0.5$\,mm, the inner slot width is $b_{s1} = 8.89$\,mm. Solving the exact trapezoidal slot area equation $h_{s2}(b_{s1} + h_{s2}\tan(\pi/N_s)) = A_{\text{slot,gross}}$ yields coil depth $h_{s2} = 13.41$\,mm and outer slot width $b_{s2} = 16.08$\,mm, resulting in:
+\begin{align}
+  \mathrm{OSD} &= D + 2(h_{s0} + h_{s1} + h_{s2} + w_{\text{sy}}) = 105.74\text{\,mm}, \qquad \text{Split Ratio } \frac{D}{\mathrm{OSD}} = 0.610, \\
+  D_{\text{sh}} &= D - 2(g + d_m + w_{\text{ry}}) = 46.54\text{\,mm}, \qquad \text{Aspect Ratio } \frac{\mathrm{OSD}}{L_{\text{stk}}} = 2.62.
+\end{align}
+
+\subsection{Preliminary Analytical Resistance, Losses, Active Mass, and Efficiency}
+Assuming $T_{\text{amb}} = 25^\circ\text{C}$ and conservative temperature rise $\Delta T = 55^\circ\text{C}$ ($T_w = 80^\circ\text{C}$, $\rho_{\text{Cu},80} = 2.118\times 10^{-8}\,\Omega\cdot\text{m}$), mean length per turn $L_{\text{mt}} = 177.82$\,mm, and rotational loss fraction $g_{P_{\text{rot}}} = 2\%$, the winding resistance, copper loss, and Steinmetz iron losses are evaluated as [\ref{ref:pyrhonen}, \ref{ref:lipo}]:
+\begin{align}
+  R_{\text{ph}} &= \frac{N_s}{3 N_p^2}\left(\frac{N_{tc}\,\rho_{\text{Cu},80}\,L_{\text{mt}}}{A_{\text{cu,1}}}\right) = 3.786\,\Omega, \qquad P_{\text{cu}} = 3\,I_{\text{ph,rms}}^2\,R_{\text{ph}} = 25.43\text{\,W}, \\
+  P_{\text{fe}} &= (K_h f_s + K_e f_s^2)(B_{\text{st}}^2 V_{\text{tooth}} + B_{\text{sy}}^2 V_{\text{yoke}}) = 17.93\text{\,W}, \qquad P_{\text{rot}} = 0.02\,P_{\text{out}} = 10.00\text{\,W}, \\
+  P_{\text{loss,tot}} &= 53.36\text{\,W}, \qquad \eta_{\text{analytical}} = \frac{500}{500 + 53.36}\times 100 = 90.36\% \;(\ge 88\%).
+\end{align}
+Active component masses sum to $M_{\text{active}} = 0.670 + 0.993 + 0.274 + 0.133 = 2.070\text{\,kg}$ (copper, stator core, rotor core, and magnets), corresponding to an active torque density of $1.28\text{\,Nm/kg}$. Table~\ref{tab:analytical_excel} summarizes the complete analytical baseline and its exact Excel formula mapping.
+
+\begin{table}[H]
+  \centering
+  \caption{Summary of Analytical Design Outputs and Excel Formula References (\texttt{bldc\_design.xlsx}).}
+  \label{tab:analytical_excel}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll|llll@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Parameter} & \color{white}\textbf{Cell} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} & \color{white}\textbf{Parameter} & \color{white}\textbf{Cell} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} \\
+    \midrule
+    Output Power $P_{\text{out}}$ & \texttt{B3} & 0.500 & kW & Turns / Coil $N_{tc}$ & \texttt{L3} & 94 & turns \\
+    \rowcolor{RowTint}
+    Input Power $P_{\text{in}}$ & \texttt{G3} & 0.568 & kW & Turns / Phase $N_{t,\text{ph}}$ & \texttt{L4} & 376 & turns \\
+    Rated Torque $T_{\text{out}}$ & \texttt{G6} & 2.653 & Nm & SWG 22 Dia / Area & \texttt{L16/L17} & 0.711 / 0.397 & mm / mm$^2$ \\
+    \rowcolor{RowTint}
+    DC / RMS Current & \texttt{G8/G10} & 1.833 / 1.497 & A & Actual $J_{\text{sw}}$ (SWG 22) & \texttt{L23} & 3.77 & A/mm$^2$ \\
+    Frequency $f_s$ / Period & \texttt{G42/G43} & 150 / 6.67 & Hz / ms & Slot Depth $h_{s2}$ / $b_{s2}$ & \texttt{L29/L30} & 13.41 / 16.08 & mm \\
+    \rowcolor{RowTint}
+    Bore Dia $D$ & \texttt{G17} & 64.53 & mm & Stator OD / Shaft Dia & \texttt{L32/L33} & 105.74 / 46.54 & mm \\
+    Stack Length $L_{\text{stk}}$ & \texttt{L12} & 40.41 & mm & Phase Resistance $R_{\text{ph}}$ & \texttt{L41} & 3.786 & $\Omega$ \\
+    \rowcolor{RowTint}
+    Tooth / Yoke $w_{\text{st}},w_{\text{sy}}$ & \texttt{G33/G35} & 8.89 / 5.69 & mm & Losses $P_{\text{cu}}/P_{\text{fe}}/P_{\text{rot}}$ & \texttt{L60/L61/L57} & 25.43 / 17.93 / 10.0 & W \\
+    Magnet Depth $d_m$ & \texttt{G59} & 2.71 & mm & Active Mass / Eff. $\eta$ & \texttt{L51/L62} & 2.070 / 90.36 & kg / \% \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+% =============================================================================
+% SECTION 5: MOTOR-CAD MODEL GENERATION (PART B)
+% =============================================================================
+\section{Motor-CAD Model Generation (Part B)}
+
+The analytical motor was implemented in Ansys Motor-CAD v14.1.5 [\ref{ref:motorcad}] using the \texttt{E-Magnetic} and \texttt{Thermal} modules for a \texttt{BPM} machine with \texttt{Parallel Tooth} stator slots and \texttt{Surface Radial} rotor magnets. Notably, whereas the analytical Excel parameter $h_{s2} = 13.41$\,mm represents pure active winding height above the tooth shoe and slot wedge, Motor-CAD defines \texttt{Slot Depth} from the stator bore to the slot base (inclusive of tooth tip depth 1.5\,mm and wedge height $\approx 2.0$\,mm). Consequently, \texttt{Slot Depth} was set to 17.5\,mm (preserving an active winding depth of 13.42\,mm) and \texttt{Stator Lam Dia} to 110\,mm in the final refined model (\texttt{final\_motor\_ID7.mot}).
+
+Figure~\ref{fig:geom_pair} displays the radial and axial cross-sections of the final Motor-CAD model, clearly showing the 12 parallel stator teeth, 10 surface-mounted radial magnets, 0.6\,mm air gap, hollow shaft (46.5\,mm OD / 34.5\,mm bore), and 40.4\,mm active stack length with compact end-winding overhangs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/plots/fig_mcad_geometry_pair.png}
+  \caption{Final Motor-CAD geometry of the 12-slot / 10-pole HVAC compressor BPM motor: (a) radial cross-section illustrating parallel teeth, 0.5\,mm slot corner fillets, surface radial magnets, and lightweight hollow shaft; (b) axial cross-section showing 40.4\,mm lamination stack length and end-winding overhang.}
+  \label{fig:geom_pair}
+\end{figure}
+
+\subsection{Winding Configuration, Phase Phasor Diagram, and Slot Packing}
+Figure~\ref{fig:wdg_pattern} shows the double-layer lap concentrated winding layout in Motor-CAD (\texttt{Phases = 3}, \texttt{Turns = 80}, \texttt{Throw = 1}, \texttt{Parallel Paths = 1}, \texttt{Winding Layers = 2}, yielding 160 conductors/slot). Each phase comprises four series-connected coils distributed across two symmetrical pole-pair sectors (periodicity $= 2$), producing zero net radial magnetic force. Figure~\ref{fig:phasor} confirms the exact 12-slot / 10-pole star of slots ($150^\circ$ electrical slot pitch) and perfectly balanced $0^\circ / 120^\circ / 240^\circ$ resultant phase EMF phasors with fundamental winding factor $k_w = 0.933$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../figures/motorcad/iter3_wdg_pattern.png}
+  \caption{Motor-CAD winding pattern for the final 12-slot / 10-pole double-layer concentrated winding ($N_{tc}=80$ turns/coil, 160 conductors/slot, throw $= 1$, $N_p = 1$).}
+  \label{fig:wdg_pattern}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../figures/plots/fig01_phasor_diagram.png}
+  \caption{Electromagnetic winding symmetry verification: (a) 12-slot / 10-pole star of slots showing $150^\circ$ electrical slot spacing and opposite coil return polarities; (b) resultant 3-phase EMF phasor diagram confirming exact $120^\circ$ balance ($k_w = 0.933$).}
+  \label{fig:phasor}
+\end{figure}
+
+Figure~\ref{fig:wdg_slot} presents the detailed slot packing generated by Motor-CAD for 160 stranded conductors per slot using SWG~22 copper wire ($d_{\text{cu}} = 0.7112$\,mm, enamelled $d_{\text{wire}} = 0.76$\,mm, $0.05$\,mm inter-conductor separation, $0.25$\,mm Class~F slot liner, and $0.5$\,mm rounded slot corners). All 160 conductors pack cleanly into the $173.2\text{\,mm}^2$ net winding area ($198.2\text{\,mm}^2$ total slot area), yielding a manufacturable Wire Slot Fill (Winding Area) of 0.419 (Copper Slot Fill of Slot Area $= 0.321$, Heavy Build Fill $= 0.533$), well below the 0.70 manufacturability ceiling.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../figures/motorcad/iter3_wdg_slot.png}
+  \caption{Motor-CAD slot geometry and conductor packing showing all 160/160 conductors drawn cleanly with 0.25\,mm slot liner, wedge retention, 0.5\,mm slot corner radius, and 0.419 wire slot fill.}
+  \label{fig:wdg_slot}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Final Motor-CAD Model Geometry, Winding, Material, and Operating Parameters (\texttt{final\_motor\_ID7.mot}).}
+  \label{tab:mcad_inputs}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll|lll@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Stator / Winding Parameter} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} & \color{white}\textbf{Rotor / Drive Parameter} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} \\
+    \midrule
+    Slot Number ($N_s$) / Type & 12 / Parallel Tooth & --- & Pole Number ($N_m$) / Type & 10 / Surface Radial & --- \\
+    \rowcolor{RowTint}
+    Stator Lam Dia / Bore & 110.0 / 64.5 & mm & Airgap / Magnet Thickness & 0.60 / 2.80 & mm \\
+    Tooth Width / Slot Depth & 8.90 / 17.50 & mm & Magnet Arc / Segments & 153 / 1 & EDeg / --- \\
+    \rowcolor{RowTint}
+    Tooth Tip Depth / Angle & 1.50 / 30 & mm / deg & Rotor Skew (3-Step) & $[-2, 0, +2]$ ($6^\circ$ total) & MDeg \\
+    Slot Opening / Corner Radius & 2.00 / 0.50 & mm & Shaft OD / Bore (Hollow) & 46.5 / 34.5 & mm \\
+    \rowcolor{RowTint}
+    Active Stack Length ($L_{\text{stk}}$) & 40.4 & mm & Housing Dia / Type & 122.0 / Axial Fins (Servo) & mm / --- \\
+    Turns / Coil ($N_{tc}$) / Layers & 80 / 2 (Lap, Throw 1) & --- & DC Bus Voltage / Speed & 310 / 1800 & V / rpm \\
+    \rowcolor{RowTint}
+    Wire / Copper Dia (SWG 22) & 0.76 / 0.7112 & mm & Peak / RMS Phase Current & 2.35 / 1.662 & A \\
+    Wire / Copper Slot Fill & 0.419 / 0.321 & --- & Phase Advance / Modulation & 2.0 / Sine Circle Tracking & EDeg / --- \\
+    \rowcolor{RowTint}
+    Core / Winding / Magnet & M350-50A / Cu / N30UH & --- & Ambient Temp. / Cooling & 25.0 / TENV Nat.\ Conv. & $^\circ$C / --- \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+% =============================================================================
+% SECTION 6: ELECTROMAGNETIC ANALYSIS (PART C)
+% =============================================================================
+\section{Electromagnetic Analysis (Part C)}
+
+Both open-circuit (no-load) and rated-load 2D multi-slice finite-element electromagnetic simulations were performed in Ansys Motor-CAD v14.1.5 at converged hot operating temperatures ($T_{\text{wdg}} = 49.19^\circ\text{C}$, $T_{\text{mag}} = 40.12^\circ\text{C}$, $T_{\text{stator}} = 44.84^\circ\text{C}$, $T_{\text{rotor}} = 39.92^\circ\text{C}$). Exploiting the motor's periodicity of 2, Motor-CAD solved a half-machine ($180^\circ$ mechanical, 6 slots / 5 poles) domain across three axial skew slices ($-2^\circ, 0^\circ, +2^\circ$ mechanical).
+
+\subsection{Magnetic Flux Density Distribution and Air-Gap Profile}
+Figure~\ref{fig:fea_onload} shows the rated-load 2D FEA magnetic flux density distribution and equipotential flux lines. Peak flux densities remain cleanly below the steel saturation knee across all core regions: 1.521\,T in the stator teeth (limit 1.60\,T), 1.333\,T in the stator back-iron (limit 1.50\,T), and 1.365\,T in the rotor back-iron (limit 1.50\,T). The smooth equipotential paths confirm well-proportioned tooth and yoke thicknesses with minimal leakage.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../figures/motorcad/iter3_emag_fea_onload.png}
+  \caption{Rated-load 2D FEA magnetic flux density shading and flux lines for the final design (Slice~1, peak localized $B = 1.578$\,T at tooth-tip corners; peak tooth body $1.521$\,T, stator yoke $1.333$\,T, rotor yoke $1.365$\,T --- zero bulk saturation).}
+  \label{fig:fea_onload}
+\end{figure}
+
+Figure~\ref{fig:airgap_b} illustrates the on-load air-gap flux density magnitude across 5 poles ($180^\circ$ mechanical) extracted directly from the FEA air-gap path. The quasi-trapezoidal magnet flux waveform attains a mean magnitude of 0.716\,T and a peak of 1.096\,T, with the zoomed two-pole view clearly resolving the characteristic slotting dips every $30^\circ$ mechanical caused by the 2.0\,mm stator slot openings and armature reaction skewing.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/plots/fig02_airgap_flux_density.png}
+  \caption{On-load air-gap magnetic flux density from Motor-CAD FEA: (a) 5-pole profile across $180^\circ$ mechanical ($B_{\text{mean}} = 0.716$\,T, $B_{\text{peak}} = 1.096$\,T); (b) zoomed two-pole view highlighting stator slotting dips at $30^\circ$ slot pitch.}
+  \label{fig:airgap_b}
+\end{figure}
+
+\subsection{No-Load Back-EMF, Rated Stator Currents, and Voltage Margin}
+Figure~\ref{fig:emf_curr}(a) compares the no-load line-to-line back-EMF waveforms at 1800\,rpm. The final 80-turn skewed design achieves a highly sinusoidal line-to-line back-EMF of $258.6\text{\,V}_{\text{pk}}$ ($182.6\text{\,V}_{\text{rms}}$) with a low total harmonic distortion of 0.253\% (down from 0.895\% unskewed). Under rated load at $I_{\text{pk}} = 2.35$\,A ($I_{\text{rms}} = 1.662$\,A, $J_{\text{rms}} = 4.183\text{\,A/mm}^2$, Figure~\ref{fig:emf_curr}(b)), the line-to-line terminal voltage is $193.3\text{\,V}_{\text{rms}}$, leaving 11.8\% voltage headroom below the $219.2\text{\,V}_{\text{rms}}$ circle-tracking inverter limit, while the mean DC input current is 1.763\,A ($11.9\%$ below the 2.0\,A maximum limit).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/plots/fig03_backemf_and_currents.png}
+  \caption{(a) No-load 3-phase line-to-line back-EMF at 1800\,rpm comparing Iter~3 Final ($258.6\text{\,V}_{\text{pk}}$, THD $= 0.253\%$) against Iter~1 ($310.2\text{\,V}_{\text{pk}}$, exceeding the DC bus limit); (b) rated-load balanced 3-phase stator currents ($I_{\text{pk}} = 2.35$\,A, $f_s = 150$\,Hz) and mean DC input current ($1.763\text{\,A} \le 2.0$\,A).}
+  \label{fig:emf_curr}
+\end{figure}
+
+\subsection{Cogging Torque and Rated-Load Torque Waveforms}
+For a 12-slot / 10-pole machine, the fundamental cogging period is $\theta_{\text{cog}} = 360^\circ / \mathrm{LCM}(12,10) = 6^\circ$ mechanical ($f_{\text{cog}} = 1800$\,Hz at 1800\,rpm) [\ref{ref:hanselman}]. Figure~\ref{fig:cogging} shows that without skew (Iter~2), peak-to-peak cogging torque reaches 209.2\,mNm (7.8\% of rated torque). Introducing a 3-step rotor skew spanning exactly one cogging period ($-2^\circ, 0^\circ, +2^\circ$ mechanical) cancels the fundamental and 2nd cogging harmonics almost completely, reducing residual cogging torque to 0.45\,mNm --- a 99.8\% reduction.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/plots/fig04_cogging_torque_comparison.png}
+  \caption{Open-circuit cogging torque over two full periods ($0\text{--}12^\circ$ mechanical): (a) comparison of unskewed Iter~2 (209.2\,mNm pk-pk) versus 3-step $6^\circ$ skewed Iter~3 Final (0.45\,mNm pk-pk, $-99.8\%$); (b) magnified view of the residual cogging ripple.}
+  \label{fig:cogging}
+\end{figure}
+
+Figure~\ref{fig:load_torque}(a) compares rated-load electromagnetic torque waveforms over one electrical cycle. While Iteration~2 exhibits 7.78\% torque ripple ($0.217$\,Nm pk-pk), Iteration~3 achieves a smooth average electromagnetic torque of $2.782$\,Nm (2.669\,Nm shaft torque after core/magnet losses, $+0.60\%$ from the 2.653\,Nm target) with only 1.01\% torque ripple ($0.028$\,Nm pk-pk) --- an 87\% reduction. Figure~\ref{fig:load_torque}(b) explicitly visualizes how the three $2^\circ$-offset axial rotor slices superpose out of phase to cancel the 6th-order electrical torque harmonic.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/plots/fig05_load_torque_comparison.png}
+  \caption{Rated-load electromagnetic torque analysis: (a) waveform comparison across Iterations 1--3 against the $2.653\text{\,Nm}\pm 5\%$ shaft target band; (b) individual torque contributions of the three skewed rotor slices ($-2^\circ, 0^\circ, +2^\circ$ mechanical) demonstrating mutual ripple cancellation down to 1.01\%.}
+  \label{fig:load_torque}
+\end{figure}
+
+\subsection{Equivalent Circuit Parameters, Losses, and Efficiency}
+Figure~\ref{fig:losses_flux}(a) details the electromagnetic loss distribution at both no-load (20.47\,W total) and rated load (43.54\,W total). Rated copper loss (21.91\,W) and total core plus magnet loss (21.63\,W: 13.53\,W stator teeth, 7.50\,W stator yoke, 0.44\,W magnet eddy, 0.16\,W rotor yoke) are nearly equal ($P_{\text{cu}} \approx P_{\text{fe}}$), placing the motor close to its maximum-efficiency operating point (92.03\%). Negligible rotor iron and magnet eddy losses ($<0.6$\,W combined) also confirm minimal rotor heating risk. Table~\ref{tab:emag_summary} compiles all final electromagnetic outputs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/plots/fig06_loss_and_flux_summary.png}
+  \caption{(a) Final design on-load (43.54\,W) and no-load (20.47\,W) electromagnetic loss breakdown showing optimal balance between copper (21.91\,W) and core (21.03\,W) losses; (b) peak core flux densities across Iterations 1--3 relative to material design limits.}
+  \label{fig:losses_flux}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Final Design (Iteration 3) Coupled Electromagnetic Performance Summary at 1800\,rpm, 310\,V DC.}
+  \label{tab:emag_summary}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll|lll@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Electromagnetic Output} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} & \color{white}\textbf{Circuit / Loss Parameter} & \color{white}\textbf{Value} & \color{white}\textbf{Unit} \\
+    \midrule
+    Shaft Output Power & 503.10 & W & Phase Resistance $R_{\text{ph}}$ (at $49.2^\circ$C) & 2.645 & $\Omega$ \\
+    \rowcolor{RowTint}
+    Input Electrical Power & 546.63 & W & D-Axis / Q-Axis Inductance ($L_d / L_q$) & 14.67 / 16.18 & mH \\
+    Electromagnetic Power & 524.26 & W & End-Winding Inductance $L_{\text{end}}$ & 0.654 & mH \\
+    \rowcolor{RowTint}
+    Shaft Torque / Avg.\ EM Torque & 2.669 / 2.782 & Nm & Torque Constant $K_t$ / Back-EMF $K_e$ & 1.184 / 1.380 & Nm/A / Vs/rad \\
+    Torque Ripple (MsVw) & 1.01 (0.0281) & \% (Nm) & Armature DC Copper Loss (On-Load) & 21.91 & W \\
+    \rowcolor{RowTint}
+    Cogging Torque Ripple (VW) & 0.00045 & Nm & Stator Iron Loss (Tooth / Yoke) & 21.03 (13.53 / 7.50) & W \\
+    System Efficiency & 92.03 & \% & Rotor Iron / Magnet Loss (On-Load) & 0.158 / 0.436 & W \\
+    \rowcolor{RowTint}
+    DC Input Current (Mean) & 1.763 & A & Total On-Load / No-Load Losses & 43.54 / 20.47 & W \\
+    Phase Current (Peak / RMS) & 2.350 / 1.662 & A & Mean / Peak Airgap Flux Density & 0.716 / 1.096 & T \\
+    \rowcolor{RowTint}
+    L-L Terminal Voltage (RMS) & 193.3 ($\le 219.2$) & V & Peak Tooth / Stator Yoke / Rotor Yoke $B$ & 1.521 / 1.333 / 1.365 & T \\
+    No-Load L-L Back-EMF (Pk / RMS) & 258.6 / 182.6 & V & Power Factor (Waveform) & 0.981 & lagging \\
+    \rowcolor{RowTint}
+    Back-EMF L-L THD & 0.253 & \% & Constant-Torque Speed Limit / TRV & 2044.0 / 21.88 & rpm / kNm/m$^3$ \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+\subsection{Torque--Speed Characteristic and Efficiency Map}
+Using the Ansys Motor-CAD \texttt{Motor-LAB} saturation model [\ref{ref:motorcad}] built from the final Iteration~3 geometry alongside the FEA-calibrated loss model ($V_{\text{DC}} = 310$\,V, $I_{\text{pk}} \le 2.35$\,A), Figure~\ref{fig:ts_effmap} presents the full-range torque--speed envelope, output power curve, and 2D system efficiency map. The motor sustains full rated torque up to a constant-torque speed limit of 2044.0\,rpm (providing $+13.6\%$ speed margin above the 1800\,rpm compressor operating point) before entering field weakening up to $\sim 2750$\,rpm. The efficiency map also shows a broad $>90\%$ high-efficiency plateau spanning $900\text{--}2400$\,rpm and $1.2\text{--}2.7$\,Nm, confirming good part-load efficiency during variable-speed HVAC compressor modulation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/plots/fig07_torque_speed_and_effmap.png}
+  \caption{Motor-LAB and FEA-calibrated wide-speed performance maps at 310\,V DC, $I_{\text{pk}} \le 2.35$\,A: (a) torque--speed and shaft power characteristics showing constant torque up to 2044.0\,rpm; (b) 2D efficiency contour map highlighting the 88\% minimum specification boundary (dashed gold) and the 92.03\% rated operating point (red star).}
+  \label{fig:ts_effmap}
+\end{figure}
+
+% =============================================================================
+% SECTION 7: THERMAL ANALYSIS (PART D)
+% =============================================================================
+\section{Thermal Analysis (Part D)}
+
+\subsection{Cooling Method Selection and Boundary Conditions}
+Because the final design operates at a conservative RMS current density of $J_{\text{rms}} = 4.18\text{\,A/mm}^2$ ($< 5\text{\,A/mm}^2$ guideline in the course design guide [\ref{ref:course}]) with total electromagnetic losses of only 43.54\,W, a passive Totally Enclosed Non-Ventilated (TENV) Natural Convection + Radiation cooling topology was selected, featuring an extruded/cast axially finned aluminium housing ($D_{\text{hsg}} = 122$\,mm, 36 axial fins of 10\,mm extension and 2\,mm thickness) mounted horizontally to the HVAC compressor flange plate ($350\times 350$\,mm). Passive TENV cooling eliminates external fan power loss, mechanical fan noise, and dust/moisture ingress while maintaining high long-term reliability.
+
+Thermal material properties extracted from the Motor-CAD database [\ref{ref:motorcad}] are listed in Table~\ref{tab:therm_mat}, and Figure~\ref{fig:therm_geom} depicts the finned housing radial and axial thermal geometry. Per Document~2 (Part~D) [\ref{ref:course}], the ambient and initial machine temperatures were set to $T_{\text{amb}} = 25.0^\circ\text{C}$, with radiation enabled ($\varepsilon = 0.85$ painted aluminium) and automatic Motor-CAD natural-convection correlations [\ref{ref:motorcad}] yielding $h_{\text{nc}} = 1.82\text{\,W/(m}^2\cdot\text{K)}$ on fin bases/sides, $4.28\text{\,W/(m}^2\cdot\text{K)}$ on fin tips, and $4.41\text{--}5.18\text{\,W/(m}^2\cdot\text{K)}$ on endcaps.
+
+\begin{table}[H]
+  \centering
+  \caption{Thermal Material Properties and Component Temperature Limits Used in Motor-CAD.}
+  \label{tab:therm_mat}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccl@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Component} & \color{white}\textbf{Material} & \color{white}\textbf{$k$ [W/(m$\cdot$K)]} & \color{white}\textbf{$c_p$ [J/(kg$\cdot$K)]} & \color{white}\textbf{$\rho$ [kg/m$^3$]} & \color{white}\textbf{Thermal Limit} \\
+    \midrule
+    Stator \& Rotor Core & M350-50A Silicon Steel & 30.0 & 460 & 7650 & $> 200^\circ\text{C}$ (varnish) \\
+    \rowcolor{RowTint}
+    Armature Winding & Copper (Pure), Class F & 401.0 & 385 & 8933 & $155^\circ\text{C}$ (Class F) \\
+    Permanent Magnets & Sintered NdFeB N30UH & 7.6 & 460 & 7500 & $180^\circ\text{C}$ (UH Grade) \\
+    \rowcolor{RowTint}
+    Finned Housing & Aluminium Alloy 195 Cast & 168.0 & 833 & 2790 & $> 150^\circ\text{C}$ \\
+    Hollow Shaft & Mild Steel & 52.0 & 460 & 7800 & $> 200^\circ\text{C}$ \\
+    \rowcolor{RowTint}
+    Slot Liner / Impreg.\ & Nomex / Class F Varnish & 0.21 / 0.20 & 1000 / 1700 & 700 / 1400 & $155^\circ\text{C}$ \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../figures/plots/fig_mcad_thermal_geom.png}
+  \caption{Thermal housing geometry of the final motor: (a) radial view of the 122\,mm axially finned aluminium housing (36 fins, 5\,mm housing wall over the 110\,mm stator); (b) axial view showing endcaps, hollow shaft, and compressor flange mounting plate.}
+  \label{fig:therm_geom}
+\end{figure}
+
+\subsection{Steady-State Thermal Distribution and Equivalent Circuit}
+Electromagnetic losses (21.91\,W copper split as 10.34\,W active slot + 5.79\,W front end-winding + 5.79\,W rear end-winding; 13.53\,W stator tooth; 7.50\,W stator yoke; 0.44\,W magnet; 0.16\,W rotor iron; total 43.54\,W) were coupled iteratively between E-Magnetic and Thermal solvers until convergence ($\Delta T < 0.05^\circ\text{C}$). Figures~\ref{fig:therm_radial} and \ref{fig:therm_schematic} present the steady-state radial node temperature distribution and the complete lumped-parameter thermal equivalent circuit.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{../figures/motorcad/iter3_therm_radial_temp.png}
+  \caption{Steady-state radial temperature distribution at rated continuous load ($T_{\text{amb}} = 25^\circ\text{C}$): winding hotspot $50.4^\circ\text{C}$, winding average $49.2^\circ\text{C}$, stator yoke $44.8^\circ\text{C}$, housing $41.8^\circ\text{C}$, magnet $40.1^\circ\text{C}$, and rotor core $39.9^\circ\text{C}$.}
+  \label{fig:therm_radial}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{../figures/motorcad/iter3_therm_schematic.png}
+  \caption{Motor-CAD steady-state lumped-parameter thermal network showing heat sources, conduction/convection/radiation thermal resistances, and converged node temperatures relative to the $25.0^\circ\text{C}$ ambient sink.}
+  \label{fig:therm_schematic}
+\end{figure}
+
+Table~\ref{tab:therm_ss} summarizes the steady-state component temperatures and heat dissipation pathways. Because the motor is flange-mounted directly onto the compressor plate, 31.94\,W (73.4\%) rejects via flange plate conduction (12.57\,W convection + 19.37\,W radiation) while 11.60\,W (26.6\%) dissipates directly from the finned housing and endcaps to ambient air. The resulting winding temperature rise above ambient is only $\Delta T_{\text{wdg,max}} = 25.36^\circ\text{C}$, giving a $104.6^\circ\text{C}$ margin below the Class~F insulation limit ($155^\circ\text{C}$) and a $139.9^\circ\text{C}$ margin below the N30UH magnet limit ($180^\circ\text{C}$). Even in an elevated $60^\circ\text{C}$ compressor-compartment worst-case environment, peak winding temperature would remain around $\sim 86^\circ\text{C}$ --- well within safe limits.
+
+\begin{table}[H]
+  \centering
+  \caption{Steady-State Thermal Results, Heat Dissipation Pathways, and Safety Margins ($T_{\text{amb}} = 25.0^\circ\text{C}$).}
+  \label{tab:therm_ss}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Motor Component / Node} & \color{white}\textbf{Steady-State Temp [$^\circ$C]} & \color{white}\textbf{Rise $\Delta T$ [$^\circ$C]} & \color{white}\textbf{Material Limit [$^\circ$C]} & \color{white}\textbf{Safety Margin [$^\circ$C]} \\
+    \midrule
+    Winding Maximum (Hotspot) & 50.36 & 25.36 & 155 (Class F) & +104.64 (PASS) \\
+    \rowcolor{RowTint}
+    Winding Average & 49.19 & 24.19 & 155 (Class F) & +105.81 (PASS) \\
+    Winding Minimum (Coolspot) & 46.17 & 21.17 & 155 (Class F) & +108.83 (PASS) \\
+    \rowcolor{RowTint}
+    Stator Tooth / Stator Back Iron & 46.48 / 44.84 & 21.48 / 19.84 & $> 200$ & $> 150$ \\
+    Housing (Active) & 41.80 & 16.80 & $> 150$ & $> 108$ \\
+    \rowcolor{RowTint}
+    Permanent Magnet (N30UH) & 40.12 & 15.12 & 180 (UH Grade) & +139.88 (PASS) \\
+    Rotor Lamination / Shaft Center & 39.92 / 39.70 & 14.92 / 14.70 & $> 200$ & $> 160$ \\
+    \rowcolor{RowTint}
+    Flange Mounting Plate & 37.99 & 12.99 & --- & 31.94\,W rejected (73.4\%) \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+\subsection{Transient Thermal Analysis}
+A 3-hour (10,800\,s, 120-step) transient thermal simulation was executed starting from a uniform cold machine temperature of $25.0^\circ\text{C}$ under continuous rated load (43.54\,W total loss). Figure~\ref{fig:transient} displays the transient heating curves for all major motor nodes. Winding hotspot temperature exhibits an initial fast rise driven by the low thermal capacitance of the slot copper ($\sim 38^\circ\text{C}$ within 10 minutes), followed by a slower bulk housing/flange thermal time constant ($\tau_{\text{th}} \approx 30\text{--}35$\,min), reaching 95\% of its steady-state rise by 95 minutes and asymptotically converging to $50.2^\circ\text{C}$ (vs.\ $50.36^\circ\text{C}$ steady state) at 180 minutes. Magnet and rotor temperatures lag smoothly behind stator temperatures and never exceed $40.1^\circ\text{C}$, confirming safe cold-start and continuous-duty thermal behavior.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/plots/fig08_transient_thermal.png}
+  \caption{Three-hour transient thermal heating response of the final HVAC compressor motor from $25.0^\circ\text{C}$ initial ambient temperature at continuous rated load (43.54\,W losses, TENV natural convection).}
+  \label{fig:transient}
+\end{figure}
+
+% =============================================================================
+% SECTION 8: DESIGN ITERATIONS AND IMPROVEMENT (PART E)
+% =============================================================================
+\section{Design Iterations and Improvement (Part E)}
+
+To systematically address electromagnetic, voltage, mass, and acoustic constraints, three full coupled E-Magnetic $\leftrightarrow$ Thermal design iterations were executed and compared quantitatively:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item Iteration 1 --- Initial Analytical Baseline (\texttt{iter1\_initial.mot}): Directly translated the Excel analytical parameters ($N_{tc}=95$, $\mathrm{OSD}=112$\,mm, solid 47\,mm shaft, default 140\,mm housing, $I_{\text{pk}}=2.40$\,A, $\mathrm{PA}=0^\circ$, unskewed). Coupled FEA immediately exposed three deficiencies: (i) the line-to-line terminal voltage reached 234.9\,V rms, violating the $219.2\text{\,V}_{\text{rms}}$ inverter ceiling (constant-torque speed limit dropped to $1666\text{\,rpm} < 1800\text{\,rpm}$); (ii) shaft output power ($617.3\text{\,W}$, $+23.5\%$) and DC input current ($2.148\text{\,A} > 2.0\text{\,A}$) both exceeded specifications; and (iii) the solid shaft (1.088\,kg) and oversized 140\,mm housing produced a heavy total mass of 4.852\,kg while stator back-iron flux density remained underutilized at $1.126$\,T.
+
+  \item Iteration 2 --- Voltage, Current, and Mass Optimization (\texttt{iter2\_optimized.mot}): To eliminate the voltage violation and excessive mass, winding turns were reduced from 95 $\to$ 80 turns/coil (reducing wire slot fill from 0.497 to 0.419 and cutting phase resistance by 16\%), stator OD was trimmed from 112 $\to$ 110\,mm (raising stator yoke utilization from 1.13\,T to 1.30\,T), the shaft was hollowed to 47/35\,mm ($-55\%$ shaft weight), housing diameter was compacted from 140 $\to$ 122\,mm, peak current was trimmed to 2.35\,A, and $2^\circ$ MTPA phase advance was added. Iteration~2 achieved full compliance on all core specs (505.3\,W, 2.681\,Nm, 92.04\% efficiency, 1.771\,A DC, 194.2\,V rms terminal voltage) while cutting total motor mass by 28.8\% ($4.852 \to 3.455$\,kg) and total inertia by 27.2\%. However, unskewed torque ripple (7.78\%) and cogging torque (209.2\,mNm) remained undesirably high for quiet HVAC compressor operation.
+
+  \item Iteration 3 --- Final Low-Ripple Acoustic Refinement (\texttt{iter3\_final.mot} / \texttt{final\_motor\_ID7.mot}): To suppress electromagnetic torque pulsations without sacrificing torque or efficiency, 3-step $6^\circ$ mechanical rotor skew ($[-2^\circ, 0^\circ, +2^\circ]$, matching one exact cogging period $\theta_{\text{cog}} = 6^\circ$) was introduced alongside 0.5\,mm slot corner fillets (relieving localized tooth-root flux concentration and protecting slot liner insulation), a $+0.1$\,mm magnet thickness increase ($2.7 \to 2.8$\,mm) to compensate the minor skew flux-linkage factor, and a matched 46.5/34.5\,mm hollow shaft maintaining 5.6\,mm rotor back-iron thickness. This refinement reduced torque ripple by 87.0\% ($7.78\% \to 1.01\%$), lowered cogging torque by 99.8\% ($209.2 \to 0.45\text{\,mNm}$), cut back-EMF THD by 71.7\% ($0.895\% \to 0.253\%$), reduced total losses further to 43.54\,W, and centered output power and shaft torque within 0.6\% of target (503.1\,W / 2.669\,Nm) at 92.03\% efficiency.
+\end{enumerate}
+
+Table~\ref{tab:iterations} and Figure~\ref{fig:iter_comp} summarize the complete quantitative progression across all three iterations and clearly justify the selection of Iteration~3 as the final design.
+
+\begin{table}[H]
+  \centering
+  \caption{Quantitative Comparison of the Three Coupled Design Iterations (Part E).}
+  \label{tab:iterations}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Parameter} & \color{white}\textbf{Target / Limit} & \color{white}\textbf{Iter 1 (Initial)} & \color{white}\textbf{Iter 2 (Opt.)} & \color{white}\textbf{Iter 3 (Final)} & \color{white}\textbf{Iter 3 vs.\ 1} \\
+    \midrule
+    Stator OD / Housing Dia [mm] & --- & 112.0 / 140.0 & 110.0 / 122.0 & 110.0 / 122.0 & $-1.8\%$ / $-12.9\%$ \\
+    \rowcolor{RowTint}
+    Shaft OD / Bore [mm] & --- & 47.0 / 0.0 & 47.0 / 35.0 & 46.5 / 34.5 & Hollow shaft \\
+    Magnet Thick.\ / Slot Fillet [mm] & --- & 2.7 / 0.0 & 2.7 / 0.0 & 2.8 / 0.5 & $+3.7\%$ / $+0.5$\,mm \\
+    \rowcolor{RowTint}
+    Rotor Skew [MDeg] & --- & None ($0^\circ$) & None ($0^\circ$) & 3-Step ($6^\circ$) & 1 cog.\ period \\
+    Turns/Coil / Phase Adv.\ [EDeg] & --- & 95 / $0^\circ$ & 80 / $2^\circ$ & 80 / $2^\circ$ & $-15.8\%$ / $+2^\circ$ \\
+    \rowcolor{RowTint}
+    Peak Current / $J_{\text{rms}}$ [A / A/mm$^2$] & $J < 5.0$ & 2.40 / 4.27 & 2.35 / 4.18 & 2.35 / 4.18 & $-2.1\%$ \\
+    \midrule
+    Output Shaft Power [W] & $500 \pm 5\%$ & \cellcolor{WarnBg}617.3 (FAIL) & 505.3 & \cellcolor{PassBg}503.1 (+0.62\%) & $-18.5\%$ \\
+    \rowcolor{RowTint}
+    Shaft Torque [Nm] & $2.653 \pm 5\%$ & \cellcolor{WarnBg}3.275 (FAIL) & 2.681 & \cellcolor{PassBg}2.669 (+0.60\%) & $-18.5\%$ \\
+    System Efficiency [\%] & $\ge 88.0\%$ & 92.70 & 92.04 & \cellcolor{PassBg}92.03 (PASS) & $-0.67$\,pp \\
+    \rowcolor{RowTint}
+    DC Input Current [A] & $\le 2.00$\,A & \cellcolor{WarnBg}2.148 (FAIL) & 1.771 & \cellcolor{PassBg}1.763 (PASS) & $-17.9\%$ \\
+    L-L Terminal Voltage [V rms] & $\le 219.2$\,V & \cellcolor{WarnBg}234.9 (FAIL) & 194.2 & \cellcolor{PassBg}193.3 (PASS) & $-17.7\%$ \\
+    \rowcolor{RowTint}
+    Speed Limit (Const.\ T) [rpm] & $> 1800$\,rpm & \cellcolor{WarnBg}1665.8 (FAIL) & 2029.9 & \cellcolor{PassBg}2044.0 (PASS) & $+22.7\%$ \\
+    Torque Ripple (MsVw) [\%] & Minimize & 6.54 & 7.78 & \cellcolor{PassBg}1.01 & $-84.6\%$ \\
+    \rowcolor{RowTint}
+    Cogging Torque (VW) [mNm] & Minimize & 208.7 & 209.2 & \cellcolor{PassBg}0.45 & $-99.8\%$ \\
+    Back-EMF L-L THD [\%] & Minimize & 0.825 & 0.895 & \cellcolor{PassBg}0.253 & $-69.3\%$ \\
+    \rowcolor{RowTint}
+    Total EM Losses [W] & Minimize & 48.63 & 43.71 & 43.54 & $-10.5\%$ \\
+    Active / Total Mass [kg] & Minimize & 2.344 / 4.852 & 2.130 / 3.455 & \cellcolor{PassBg}2.141 / 3.471 & $-28.5\%$ total \\
+    \rowcolor{RowTint}
+    Total Inertia [$\times 10^{-4}$\,kg$\cdot$m$^2$] & Minimize & 6.125 & 4.459 & 4.515 & $-26.3\%$ \\
+    Winding Max / Magnet Temp [$^\circ$C] & $<155 / <180$ & 52.18 / 40.51 & 50.43 / 40.20 & 50.36 / 40.12 & $-1.8 / -0.4^\circ$C \\
+    \bottomrule
+  \end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/plots/fig09_iteration_comparison.png}
+  \caption{Visual comparison across the three coupled design iterations: (a) output power convergence into the $\pm 5\%$ target band; (b) 87\% torque-ripple and 99.8\% cogging-torque reduction via 3-step skew; (c) 28.5\% total mass reduction via hollow shaft and compact housing; (d) full compliance with DC current ($\le 2.0$\,A) and efficiency ($\ge 88\%$) constraints.}
+  \label{fig:iter_comp}
+\end{figure}
+
+% =============================================================================
+% SECTION 9: FINAL MOTOR SPECIFICATIONS AND EVALUATION (PART F)
+% =============================================================================
+\section{Final Motor Specifications and Performance Evaluation (Part F)}
+
+Table~\ref{tab:part_f} presents the mandatory Part~F evaluation matrix comparing specified targets, Excel analytical predictions (\texttt{bldc\_design.xlsx}), and final coupled Motor-CAD simulation results (\texttt{final\_motor\_ID7.mot}). Percentage deviations for numerical targets are evaluated strictly as $|\text{simulation} - \text{target}| / \text{target} \times 100$, while inequality limits are assessed for compliance.
+
+\begin{table}[H]
+  \centering
+  \caption{Final Design Evaluation Table (Part F): Target vs.\ Analytical vs.\ Coupled Motor-CAD Results.}
+  \label{tab:part_f}
+  \footnotesize
+  \renewcommand{\arraystretch}{0.92}
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \rowcolor{NavyBlue}
+    \color{white}\textbf{Parameter} & \color{white}\textbf{Target} & \color{white}\textbf{Analytical (Excel)} & \color{white}\textbf{Motor-CAD (Final)} & \color{white}\textbf{Error / Compliance Check} \\
+    \midrule
+    Rated power & 500\,W ($\pm 5\%$) & 500.0\,W & 503.10\,W & \cellcolor{PassBg}0.62\% (PASS, $\le 5\%$) \\
+    \rowcolor{RowTint}
+    Rated torque & 2.653\,Nm ($\pm 5\%$) & 2.653\,Nm & 2.669\,Nm & \cellcolor{PassBg}0.60\% (PASS, $\le 5\%$) \\
+    Rated speed & 1800\,rpm & 1800\,rpm & 1800\,rpm & \cellcolor{PassBg}0.00\% (PASS) \\
+    \rowcolor{RowTint}
+    Efficiency & $\ge 88.0\%$ & 90.36\% & 92.03\% & \cellcolor{PassBg}PASS ($+4.03\%$ above min) \\
+    DC input current & $\le 2.00$\,A & 1.833\,A & 1.763\,A & \cellcolor{PassBg}PASS ($11.9\%$ below limit) \\
+    \rowcolor{RowTint}
+    Total losses & Minimize & 53.36\,W$^{\dagger}$ & 43.54\,W$^{\ddagger}$ & 18.4\% vs.\ Analyt.\ (0.4\% EM-only) \\
+    Winding temperature & $< 155^\circ\text{C}$ (Class F) & $80.0^\circ\text{C}$ (assumed) & $50.36^\circ\text{C}$ (Max) / $49.19^\circ\text{C}$ (Avg) & \cellcolor{PassBg}PASS ($104.6^\circ\text{C}$ margin) \\
+    \rowcolor{RowTint}
+    Magnet temperature & $< 180^\circ\text{C}$ (N30UH) & $80.0^\circ\text{C}$ (assumed) & $40.12^\circ\text{C}$ & \cellcolor{PassBg}PASS ($139.9^\circ\text{C}$ margin) \\
+    Motor mass & Minimize & 2.070\,kg (Active) & 2.141\,kg (Active) / 3.471\,kg (Total) & 3.4\% Active Mass Agreement \\
+    \bottomrule
+  \end{tabular}
+}
+  \vspace{0.15em}
+  \par\raggedright\scriptsize
+  $^{\dagger}$Analytical total losses include $25.43$\,W copper (at $80^\circ$C), $17.93$\,W stator iron, and $10.00$\,W estimated mechanical/rotational loss ($43.36$\,W electromagnetic only).\\
+  $^{\ddagger}$Motor-CAD FEA electromagnetic losses ($21.91$\,W copper at $49.2^\circ$C + $21.03$\,W stator iron + $0.16$\,W rotor iron + $0.44$\,W magnet; mechanical losses $= 0$\,W per the course design guide [\ref{ref:course}]). Note that even if 10\,W of mechanical friction/windage loss were added post-hoc, net system efficiency would remain $503.1/(546.6+10.0) = 90.4\%$, still comfortably exceeding the 88\% requirement.
+\end{table}
+
+% =============================================================================
+% SECTION 10: RESULTS, DISCUSSION, AND CONCLUSION
+% =============================================================================
+\vspace{-0.8em}
+\section{Results, Discussion, and Conclusion}
+
+\vspace{-0.5em}
+\subsection{Discussion of Analytical-to-FEA Agreement and Engineering Insights}
+\vspace{-0.2em}
+The analytical Excel sizing model and 2D multi-slice FEA simulations demonstrated strong physical correlation:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.5pt,parsep=1pt,topsep=1pt]
+  \item Core Geometry \& Active Mass: Analytical active mass ($2.070$\,kg) matched Motor-CAD's active mass ($2.141$\,kg) within 3.4\%, and the analytical tooth/yoke sizing (including the $\phi_p/2$ yoke flux split) produced well-balanced core flux densities ($1.33\text{--}1.52$\,T) with zero saturation on the first build.
+  \item Turns Calibration ($94/95 \to 80$ turns): The analytical model assumed trapezoidal six-step back-EMF scaling ($E_{\text{ph}} = 0.5\,g_{\text{emf}}\,V_{\text{DC}}$) [\ref{ref:hanselman}], whereas sinusoidal circle-tracking PWM limits fundamental line-to-line RMS voltage to $V_{\text{DC}}/\sqrt{2} = 219.2$\,V. Reducing turns from 95 to 80 in Iteration~2 aligned the sinusoidal back-EMF ($182.6\text{\,V}_{\text{rms}}$) with the 310\,V DC inverter bus, restoring $+11.8\%$ voltage headroom and $+13.6\%$ constant-torque speed margin.
+  \item Losses \& Thermal Headroom: Analytical electromagnetic losses ($25.43 + 17.93 = 43.36$\,W) agreed within 0.4\% of Motor-CAD FEA losses ($43.54$\,W). Lower actual operating winding temperature ($49.2^\circ\text{C}$ vs.\ conservative $80^\circ\text{C}$ analytical assumption) lowered copper loss ($21.91$\,W vs.\ $25.43$\,W), offsetting slightly higher FEA tooth-tip harmonic iron loss ($21.03$\,W vs.\ $17.93$\,W). The flange-mounted finned TENV housing provided effective heat dissipation, limiting the winding hotspot temperature to $50.36^\circ\text{C}$ ($+104.6^\circ\text{C}$ Class~F margin).
+  \item Acoustic Suitability for HVAC Compressors: Implementing 3-step $6^\circ$ mechanical rotor skew in Iteration~3 substantially improved torque smoothness, reducing cogging torque by 99.8\% and load torque ripple from 7.78\% down to 1.01\% without degrading efficiency or thermal performance.
+\end{itemize}
+
+\vspace{-0.5em}
+\subsection{Conclusion}
+\vspace{-0.2em}
+An original, fully verified 500\,W, 1800\,rpm, 310\,V DC 12-slot / 10-pole surface-mounted radial BPM motor has been designed, analyzed, and iteratively refined for an HVAC compressor application (ID~7). Every numerical specification and limit constraint is satisfied with substantial safety margins: 503.10\,W output power ($0.62\%$ error), 2.669\,Nm shaft torque ($0.60\%$ error), 92.03\% efficiency ($\ge 88\%$), 1.763\,A DC input current ($\le 2.0$\,A), 1.01\% torque ripple, 0.45\,mNm cogging torque, 3.471\,kg total mass, $50.36^\circ\text{C}$ peak winding temperature, and $40.12^\circ\text{C}$ magnet temperature at $25^\circ\text{C}$ ambient. The design is electrically, electromagnetically, mechanically, and thermally feasible for continuous HVAC compressor duty.
+
+% =============================================================================
+% SECTION 11: REFERENCES
+% =============================================================================
+\vspace{-0.8em}
+\section{References}
+\vspace{-0.3em}
+{\small
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt,parsep=1pt,topsep=1pt,label={[\arabic*]},ref={\arabic*}]
+  \item\label{ref:pyrhonen} J.~Pyrh\"onen, T.~Jokinen, and V.~Hrabovcov\'a, \textit{Design of Rotating Electrical Machines}, 2nd~ed., Wiley, 2014.
+  \item\label{ref:hendershot} J.~R.~Hendershot and T.~J.~E.~Miller, \textit{Design of Brushless Permanent-Magnet Machines}, Motor Design Books LLC, 2010.
+  \item\label{ref:hanselman} D.~C.~Hanselman, \textit{Brushless Permanent Magnet Motor Design}, 2nd~ed., Magna Physics Publishing, 2006.
+  \item\label{ref:lipo} T.~A.~Lipo, \textit{Introduction to AC Machine Design}, IEEE Press / Wiley, 2017.
+  \item\label{ref:motorcad} Ansys, Inc., \textit{Ansys Motor-CAD v14.1.5 User Manual and Electromagnetic / Thermal / Lab Tutorials}, 2021.
+  \item\label{ref:emetor} Emetor AB, \textit{Winding Layout and Winding Factor Calculator}, \url{https://www.emetor.com/windings/}.
+  \item\label{ref:course} Course Material, \textit{Document 1: Motor Design Specifications}, \textit{Document 2: Assignment Requirements and Instructions}, and \textit{Motor-CAD Design Steps Guide}, Electrical Motor Design Assignment, 2026.
+\end{enumerate}
+}
+
+\end{document}
